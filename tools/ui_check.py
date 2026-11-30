@@ -100,6 +100,18 @@ def main() -> int:
         check(not focus.property("visible"), "app starts on the canvas")
         check(lens_bar.property("visible"), "lens bar is visible on the canvas")
 
+        QMetaObject.invokeMethod(window, "focusCanvas")
+        QTest.qWait(150)
+        initial = controller.currentNoteId
+        moved = False
+        for key in (Qt.Key.Key_Right, Qt.Key.Key_Down, Qt.Key.Key_Left, Qt.Key.Key_Up):
+            QTest.keyClick(window, key)
+            QTest.qWait(180)
+            if controller.currentNoteId != initial:
+                moved = True
+                break
+        check(moved, "arrow keys navigate between cards")
+
         position = controller.canvasPositions[str(second.id)]
         card_x = int(position["x"] * window.width())
         card_y = int(position["y"] * window.height())

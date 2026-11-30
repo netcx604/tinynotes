@@ -53,6 +53,8 @@ ApplicationWindow {
         App.setZen(true)
     }
 
+    function focusCanvas() { atlasLens.focusCanvas() }
+
     function openFind() {
         if (!focusOpen) {
             if (App.currentNoteId === 0)

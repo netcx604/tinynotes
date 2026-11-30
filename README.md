@@ -182,7 +182,7 @@ tinynotes/
 1. **57 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
    Einstellungen, Migration, v1→v3-Upgrade, Controller, QML-Vertrag.
 2. **qmllint** über die komplette QML-Oberfläche.
-3. **Headless UI-Smoke-Test** (`tools/ui_check.py`, 32 Prüfungen): Palette,
+3. **Headless UI-Smoke-Test** (`tools/ui_check.py`, 33 Prüfungen): Palette,
    Capture, Einstellungen, Linsenwechsel, Fokus-Blatt, Zen, Suche, Due-Picker,
    Markdown-Hilfe, Checklisten und QML-Laufzeitfehler.
 
