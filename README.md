@@ -154,6 +154,10 @@ on exit. The stick itself never receives the plaintext database.
 - The password is not stored anywhere. **There is no recovery if you lose it.**
 - Back up `data/vault.tnv`; it is the complete note database.
 - Run one TinyNotes instance per stick at a time.
+- To bring existing notes, close TinyNotes, copy `tinynotes.db` (and
+  `tinynotes.db-wal` / `-shm` if present) into the portable `data/` folder
+  **before** the first launch. The first start imports it into `vault.tnv` and
+  removes the plaintext database.
 - The Windows executable is unsigned, so SmartScreen may show a warning:
   choose **More info → Run anyway**.
 - Linux builds target x86_64. Mark the binary executable if your archive tool

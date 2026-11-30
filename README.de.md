@@ -156,6 +156,10 @@ und beim Beenden gelöscht. Auf dem Stick selbst landet keine Klartext-Datenbank
   Wiederherstellung.**
 - `data/vault.tnv` sichern; darin steckt die komplette Notizdatenbank.
 - Pro Stick immer nur eine TinyNotes-Instanz laufen lassen.
+- Vorhandene Notizen übernehmen: TinyNotes schließen, `tinynotes.db` (und
+  `tinynotes.db-wal` / `-shm`, falls vorhanden) **vor** dem ersten Start in den
+  portablen `data/`-Ordner kopieren. Der erste Start importiert sie in
+  `vault.tnv` und entfernt die Klartext-Datenbank.
 - Die Windows-Datei ist nicht signiert; SmartScreen kann warnen:
   **Weitere Informationen → Trotzdem ausführen**.
 - Die Linux-Builds sind für x86_64. Falls das Archiv das Ausführungsrecht
