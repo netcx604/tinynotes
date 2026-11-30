@@ -8,7 +8,7 @@ version = "4.0.0"
 description = "Local-first notes with tags, wiki links, board, calendar and knowledge graph"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Noah" }]
+authors = [{ name = "netcx604" }]
 requires-python = ">=3.10"
 keywords = ["notes", "notizbuch", "qt", "qml", "sqlite", "markdown", "knowledge-graph", "local-first"]
 classifiers = [

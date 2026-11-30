@@ -1,5 +1,6 @@
 # TinyNotes 4 — der Atlas
 
+[![CI](https://github.com/netcx604/tinynotes/actions/workflows/ci.yml/badge.svg)](https://github.com/netcx604/tinynotes/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![Qt](https://img.shields.io/badge/Qt-6.12-41CD52)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -216,6 +217,8 @@ Zusatzwerkzeuge:
 
 ## GitHub
 
+Repository: **https://github.com/netcx604/tinynotes**
+
 Das Repository ist vorbereitet:
 
 - `.github/workflows/ci.yml` – Tests, `qmllint`, UI-Smoke-Test und Wheel-Build
@@ -224,11 +227,16 @@ Das Repository ist vorbereitet:
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`
 - MIT-Lizenz
 
-Nach dem Anlegen des Repos nur noch den Remote setzen:
+Der Remote ist bereits gesetzt. Nach dem Anlegen des Repos auf GitHub:
 
 ```bash
-git remote add origin git@github.com:<dein-name>/tinynotes.git
 git push -u origin main
+```
+
+Klonen:
+
+```bash
+git clone https://github.com/netcx604/tinynotes.git
 ```
 
 ## Lizenz

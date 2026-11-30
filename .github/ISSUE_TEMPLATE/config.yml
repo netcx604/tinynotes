@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: README – Grenzen und Roadmap
+    url: https://github.com/netcx604/tinynotes#grenzen-und-roadmap
+    about: Check the README before opening a feature request.

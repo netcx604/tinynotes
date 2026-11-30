@@ -5,7 +5,7 @@ TinyNotes ist ein lokales Desktop-Projekt. Kleine, klare Änderungen sind willko
 ## Entwicklungsumgebung
 
 ```bash
-git clone <dein-fork>
+git clone https://github.com/netcx604/tinynotes.git
 cd tinynotes
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt

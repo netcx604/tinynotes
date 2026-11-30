@@ -6,7 +6,7 @@ keine Telemetrie. Die Datenbank liegt im Datenordner der App.
 ## Melden
 
 Bitte sicherheitsrelevante Probleme **nicht** als öffentliches Issue melden,
-sondern privat an die im GitHub-Profil hinterlegte Kontaktadresse. Falls keine
+sondern privat an die im GitHub-Profil von netcx604 hinterlegte Kontaktadresse. Falls keine
 hinterlegt ist, öffne ein Issue ohne ausnutzbare Details und bitte um Kontakt.
 
 ## Umfang
