@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=TinyNotes
+GenericName=Notes
+Comment=Lokale Notizen mit Tags, Wiki-Links, Board, Kalender und Wissensgraph
+Exec=/home/noah/tinynotes/run.sh
+Icon=/home/noah/tinynotes/tinynotes/assets/icon.png
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=notes;notizen;markdown;sqlite;qt;
+StartupWMClass=TinyNotes
