@@ -46,11 +46,30 @@ jobs:
 
       - name: Smoke test (Linux)
         if: runner.os == 'Linux'
-        run: ./dist/TinyNotes/TinyNotes --version
+        run: |
+          ./dist/TinyNotes/TinyNotes --version
+          set +e
+          TINYNOTES_VAULT=0 TINYNOTES_DATA="$RUNNER_TEMP/tinynotes-smoke" QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software timeout 8 ./dist/TinyNotes/TinyNotes
+          code=$?
+          set -e
+          if [ "$code" -ne 124 ]; then
+            echo "TinyNotes exited during the GUI smoke test (code $code)" >&2
+            exit "$code"
+          fi
 
       - name: Smoke test (Windows)
         if: runner.os == 'Windows'
-        run: .\dist\TinyNotes\TinyNotes.exe --version
+        shell: pwsh
+        run: |
+          .\dist\TinyNotes\TinyNotes.exe --version
+          $env:TINYNOTES_VAULT = "0"
+          $env:TINYNOTES_DATA = "$env:RUNNER_TEMP\tinynotes-smoke"
+          $process = Start-Process -FilePath ".\dist\TinyNotes\TinyNotes.exe" -PassThru
+          Start-Sleep -Seconds 8
+          if ($process.HasExited) {
+            throw "TinyNotes exited during the GUI smoke test (code $($process.ExitCode))"
+          }
+          Stop-Process -Id $process.Id
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
