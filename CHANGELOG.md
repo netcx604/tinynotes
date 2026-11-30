@@ -2,17 +2,17 @@
 
 ## 4.0.0 — 2026-11-30
 
-Kompletter Neubau der Oberfläche als räumlicher **Atlas**:
+Complete interface rebuild as a spatial **Atlas**:
 
-- Notizen als Papierkarten auf einer zoombaren Fläche mit Minikarte
-- vier Linsen: Atlas, Board, Kalender, Netz
-- Fokus-Blatt mit Editor und Randnotizen statt festem Editor/Inspector
-- schwebende Kommandoleiste, Linsenleiste, Schnellerfassung, Zen-Modus
-- neue Designsprache: warmes Papier, Instrument Serif, Zinnoberrot
-- Canvas-Positionen pro Notiz (Datenbankschema v3)
-- Doppelklick auf die Fläche legt eine Notiz an; Karten aufräumen
-- Pfeiltasten wechseln räumlich zwischen Karten
-- GitHub-Vorbereitung: CI, Templates, Lizenz, Contribution-Guide
+- notes as paper cards on a zoomable canvas with a minimap
+- four lenses: Atlas, Board, Calendar, Web
+- focus sheet with editor and margin notes instead of a permanent editor/inspector
+- floating command bar, lens bar, quick capture, zen mode
+- new design language: warm paper, Instrument Serif, vermilion
+- per-note canvas positions (database schema v3)
+- double-click empty canvas creates a note; tidy-up arranges all cards
+- arrow keys navigate spatially between cards
+- GitHub setup: CI, templates, licence, contribution guide
 
-Datenbank, Volltextsuche, Tags, Wiki-Links, Verlauf, Archiv, Papierkorb und
-Migration aus 3.x bleiben erhalten.
+The database, full-text search, tags, wiki links, history, archive, trash and
+migration from 3.x remain.

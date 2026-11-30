@@ -1,17 +1,17 @@
-# Sicherheit
+# Security
 
-TinyNotes arbeitet ausschließlich lokal. Es gibt keine Konten, keine Cloud und
-keine Telemetrie. Die Datenbank liegt im Datenordner der App.
+TinyNotes runs entirely locally. There are no accounts, no cloud and no
+telemetry. The database lives in the application's data folder.
 
-## Melden
+## Reporting
 
-Bitte sicherheitsrelevante Probleme **nicht** als öffentliches Issue melden,
-sondern privat an die im GitHub-Profil von netcx604 hinterlegte Kontaktadresse. Falls keine
-hinterlegt ist, öffne ein Issue ohne ausnutzbare Details und bitte um Kontakt.
+Please do **not** report security issues as a public issue. Contact the address
+listed on the GitHub profile of **netcx604** instead. If none is listed, open an
+issue without exploitable details and ask for a private contact.
 
-## Umfang
+## Scope
 
-- SQL-Injection oder Pfad-Traversal beim Import
-- unerwartete Netzwerkzugriffe
-- Datenverlust bei Absturz oder Update
-- unsicheres Öffnen von Links aus Markdown
+- SQL injection or path traversal during import
+- unexpected network access
+- data loss after a crash or update
+- unsafe opening of links from Markdown

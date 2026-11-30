@@ -1,96 +1,97 @@
-# TinyNotes 4 — der Atlas
+# TinyNotes 4 — the Atlas
+
+**English** · [Deutsch](README.de.md)
 
 [![CI](https://github.com/netcx604/tinynotes/actions/workflows/ci.yml/badge.svg)](https://github.com/netcx604/tinynotes/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![Qt](https://img.shields.io/badge/Qt-6.12-41CD52)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Notizen sind keine Liste. Sie liegen als **Karten auf einer räumlichen Fläche**.
-Vier **Linsen** ordnen dieselben Karten anders; ein **Fokus-Blatt** öffnet den
-Text. Keine Seitenleiste, keine Notizliste, kein fester Editor, keine Inspector-
-Spalte – das ist die komplett neue Oberfläche.
+Notes are not a list. They live as **cards on a spatial canvas**. Four **lenses**
+arrange the same cards differently; a **focus sheet** opens the text. No sidebar,
+no note list, no permanent editor, no inspector column – this is the completely
+new interface.
 
-## Eindruck
+## Impressions
 
-| Atlas | Fokus |
+| Atlas | Focus |
 |---|---|
-| ![Atlas](screenshots/notes.png) | ![Fokus](screenshots/focus.png) |
-| **Board** | **Kalender** |
-| ![Board](screenshots/board.png) | ![Kalender](screenshots/calendar.png) |
-| **Netz** | **Helles Papier** |
-| ![Netz](screenshots/graph.png) | ![Hell](screenshots/light.png) |
+| ![Atlas](screenshots/notes.png) | ![Focus](screenshots/focus.png) |
+| **Board** | **Calendar** |
+| ![Board](screenshots/board.png) | ![Calendar](screenshots/calendar.png) |
+| **Web** | **Light paper** |
+| ![Web](screenshots/graph.png) | ![Light](screenshots/light.png) |
 
-Weitere Aufnahmen: `screenshots/palette.png`, `settings.png`, `capture.png`,
+More captures: `screenshots/palette.png`, `settings.png`, `capture.png`,
 `zen.png`, `trash.png`, `archive.png`, `history.png`, `preview.png`,
 `english.png`.
 
-## Die Idee
+## The idea
 
-- **Atlas:** Alle Notizen liegen als Papierkarten auf einer unendlichen Fläche.
-  Ziehen ordnet sie, Mausrad zoomt, die Minikarte navigiert. Wiki-Links werden
-  als feine Fäden zwischen den Karten sichtbar. Doppelklick aufs leere Papier
-  legt eine Notiz genau dort an; **Aufräumen** ordnet alle Karten neu, ohne
-  Überlappungen.
-- **Linsen:** Unten schaltet eine schwebende Leiste zwischen **Atlas**, **Board**,
-  **Kalender** und **Netz** um. Es sind keine getrennten Apps, sondern andere
-  Anordnungen derselben Karten.
-- **Fokus-Blatt:** Doppelklick auf eine Karte öffnet ein großes Papierblatt mit
-  Editor. Rechts liegen **Randnotizen** – Tags, Fälligkeit, Links, Backlinks,
-  Verlauf und Aktionen. Schließen bringt dich zurück auf die Fläche.
-- **Räumliche Tastatur:** Pfeiltasten wechseln zur nächsten Karte in Richtung;
-  `Enter` öffnet sie. So bleibt die Fläche ohne Maus bedienbar.
-- **Keine festen Panels:** Kommandoleiste, Linsenleiste und Karten schweben über
-  dem Papier. Im Zen-Modus verschwindet auch das.
-- **Feinschliff:** Karten heben sich beim Überfahren, Zoom-Prozentanzeige,
-  Minikarte, Aufräumfunktion, Hover-Hinweise und eine ruhige Fokusblende.
-- **Suche filtert die Fläche:** Tippen in die Kommandoleiste lässt nur passende
-  Karten stehen; `Strg+K` öffnet die Befehlspalette.
+- **Atlas:** Every note is a paper card on an infinite canvas. Drag to arrange,
+  scroll to zoom, use the minimap to navigate. Wiki links appear as fine threads
+  between cards. Double-click empty paper to create a note exactly there;
+  **Tidy up** re-arranges all cards without overlaps.
+- **Lenses:** A floating bar at the bottom switches between **Atlas**, **Board**,
+  **Calendar** and **Web**. These are not separate apps, but different
+  arrangements of the same cards.
+- **Focus sheet:** Double-click a card to open a large sheet with the editor.
+  **Margin notes** on the right hold tags, due date, links, backlinks, history
+  and actions. Closing returns you to the canvas.
+- **Spatial keyboard:** Arrow keys move to the next card in that direction;
+  `Enter` opens it. The canvas stays usable without a mouse.
+- **No fixed panels:** Command bar, lens bar and cards float above the paper.
+  Zen mode hides everything else.
+- **Polish:** Cards lift on hover, a zoom percentage, minimap, tidy-up, hover
+  hints and a calm focus dim.
+- **Search filters the canvas:** Typing in the command bar leaves only matching
+  cards; `Ctrl+K` opens the command palette.
 
-## Designsprache
+## Design language
 
-- Warmes Papier statt Tech-Dunkelblau: Creme, Tinte, ein **Zinnoberrot** als
-  einziger Akzent; dunkle Variante in warmem Ruß.
-- **Instrument Serif** für Titel und Karten, Fira Sans für UI, Monospace für
-  Metadaten.
-- Feines Punktraster, harte Offset-Schatten, 4–8 px Radien, leichte
-  Kartenrotationen – wie angeheftete Zettel, nicht wie Formularfelder.
-- Schwebende Pillen für Kommando- und Linsenleiste, eine Minikarte unten links,
-  ein runder `+`-Knopf unten rechts.
-- Zwei vollständige Themes (Hell/Dunkel/System) und fünf Akzente:
-  Zinnober, Moos, Ozean, Pflaume, Gold.
+- Warm paper instead of tech dark blue: cream, ink, a single **vermilion**
+  accent; a dark variant in warm soot.
+- **Instrument Serif** for headings and cards, Fira Sans for UI, monospace for
+  metadata.
+- Fine dot grid, hard offset shadows, 4–8 px radii, slight card rotations –
+  pinned notes, not form fields.
+- Floating pills for the command and lens bars, a minimap at the bottom left,
+  a round `+` button at the bottom right.
+- Two complete themes (light/dark/system) and five accents:
+  vermilion, moss, ocean, plum, gold.
 
-## Funktionen
+## Features
 
-### Fläche und Karten
-- unendliche Arbeitsfläche mit Ziehen, Zoomen und Minikarte
-- automatische, überlappungsfreie Startpositionen; eigene Positionen bleiben
-- Karten mit Titel, Vorschau, Tags, Fälligkeit, Status und Pin
-- Wiki-Link-Fäden; Klick auf eine Karte wählt sie aus, Doppelklick öffnet sie
-- Rechtsklick: öffnen, anheften, Status, archivieren, duplizieren, löschen
+### Canvas and cards
+- infinite workspace with dragging, zooming and a minimap
+- automatic, overlap-free starting positions; your own positions are preserved
+- cards with title, preview, tags, due date, status and pin
+- wiki-link threads; click selects a card, double-click opens it
+- right-click: open, pin, status, archive, duplicate, trash
 
-### Linsen
-- **Board:** Idee / In Arbeit / Fertig, Karten per Drag & Drop oder Statusmenü
-- **Kalender:** Monatsraster mit Fälligkeiten, Tagesagenda und „Neue Notiz“
-- **Netz:** Wissensgraph mit Papierknoten, Fäden und Direktöffnung
-- **Atlas:** freie räumliche Anordnung
+### Lenses
+- **Board:** Idea / In progress / Done, cards by drag & drop or status menu
+- **Calendar:** month grid with due dates, day agenda and “New note”
+- **Web:** knowledge graph with paper nodes, threads and direct opening
+- **Atlas:** free spatial arrangement
 
-### Fokus und Bearbeiten
-- Markdown mit Live-Hervorhebung, Vorschau und Checklisten
-- Klick auf ☐/☑ schaltet den Punkt um; Enter führt Listen fort
-- Suche im Text (`Strg+Shift+F`) mit Trefferzähler
-- Autosave, Wort-/Zeichenzähler, Lesezeit
-- Tags, Fälligkeit, Status, Anheften, Verlauf (40 Versionen), Export
-- Papierkorb und Archiv mit Undo; endgültige Aktionen mit Rückfrage
-- Zen-Modus (`F11`): nur das Blatt
+### Focus and editing
+- Markdown with live highlighting, preview and checklists
+- click ☐/☑ to toggle an item; Enter continues lists
+- find in text (`Ctrl+Shift+F`) with match counter
+- autosave, word/character count, reading time
+- tags, due date, status, pin, history (40 versions), export
+- trash and archive with undo; destructive actions ask first
+- Zen mode (`F11`): just the sheet
 
 ### Shell
-- Befehlspalette (`Strg+K`) für Notizen und Aktionen
-- Schnellerfassung (`Strg+Shift+N`)
-- Suche, Archiv, Papierkorb und Menü in der schwebenden Kommandoleiste
-- Deutsch und Englisch, Hell/Dunkel/System, fünf Akzente, Schriftgröße 12–22 px
-- lokale SQLite-Datenbank mit FTS5, keine Cloud, keine Telemetrie
+- command palette (`Ctrl+K`) for notes and actions
+- quick capture (`Ctrl+Shift+N`)
+- search, archive, trash and menu in the floating command bar
+- German and English, light/dark/system, five accents, font size 12–22 px
+- local SQLite database with FTS5, no cloud, no telemetry
 
-## Starten
+## Running
 
 ```bash
 cd ~/tinynotes
@@ -100,145 +101,139 @@ python3 -m venv .venv
 ./run.sh
 ```
 
-Oder, wenn installiert:
+Or, if installed:
 
 ```bash
 tinynotes
 ```
 
-## Installieren
+## Installing
 
 ```bash
 ./install.sh
 ```
 
-Legt Starter, Icon und den Befehl `tinynotes` in `~/.local/bin` an.
+Creates a launcher, an icon and the `tinynotes` command in `~/.local/bin`.
 
-## Daten
+## Data
 
-| Datei | Inhalt |
+| File | Contents |
 |---|---|
-| `data/tinynotes.db` | Notizen, Tags, Links, Verlauf, Kartenpositionen (SQLite/WAL) |
-| `data/settings.json` | Theme, Akzent, Sprache, Fenster, letzte Notiz |
-| `~/.local/share/tinynotes/` | Fallback, wenn das Programmverzeichnis nicht schreibbar ist |
+| `data/tinynotes.db` | notes, tags, links, history, canvas positions (SQLite/WAL) |
+| `data/settings.json` | theme, accent, language, window, last note |
+| `~/.local/share/tinynotes/` | fallback if the program directory is not writable |
 
-Beim ersten Start werden alte TinyNotes-Daten einmalig importiert:
-Godot-/Portable-Ordner (`notes/*.txt`, `groups.json`, `notes.json`) und die
-SQLite-Datenbank der Tkinter-Zwischenversion. Danach wird ein Marker gesetzt.
-Backup: TinyNotes schließen und `data/` kopieren.
+On first start, old TinyNotes data is imported once:
+Godot/portable folders (`notes/*.txt`, `groups.json`, `notes.json`) and the
+SQLite database of the intermediate Tkinter version. A marker is written
+afterwards. Backup: close TinyNotes and copy `data/`.
 
-## Tastenkürzel
+## Keyboard shortcuts
 
-| Taste | Aktion |
+| Key | Action |
 |---|---|
-| `Strg+K` | Befehlspalette |
-| `Strg+N` | neue Notiz im Fokus-Blatt |
-| `Strg+Shift+N` | Schnellerfassung |
-| `Strg+F` | Suche fokussieren (im Fokus: Textsuche) |
-| `Strg+Shift+F` | im Text suchen |
-| `Strg+1 … 4` | Atlas / Board / Kalender / Netz |
-| `Strg+S` | sofort speichern |
-| `F11` | Zen-Modus |
-| `Pfeiltasten` | nächste Karte in Richtung auswählen |
-| `Enter` | ausgewählte Karte öffnen |
-| `Esc` | Overlay oder Fokus-Blatt schließen |
-| `Strg+,` | Einstellungen |
-| `Strg+Q` | beenden |
+| `Ctrl+K` | command palette |
+| `Ctrl+N` | new note in the focus sheet |
+| `Ctrl+Shift+N` | quick capture |
+| `Ctrl+F` | focus search (in focus: find in text) |
+| `Ctrl+Shift+F` | find in text |
+| `Ctrl+1 … 4` | Atlas / Board / Calendar / Web |
+| `Ctrl+S` | save now |
+| `F11` | zen mode |
+| `Arrow keys` | select the next card in that direction |
+| `Enter` | open the selected card |
+| `Esc` | close overlay or focus sheet |
+| `Ctrl+,` | settings |
+| `Ctrl+Q` | quit |
 
-## Architektur
+## Architecture
 
 ```
 tinynotes/
-├── database.py        SQLite, FTS5, Tags, Links, Verlauf, Canvas-Positionen
-├── markdown.py        Markdown-Spans, Wiki-Links, HTML-Vorschau
-├── controller.py      AppController: Slots/Properties/Modelle für QML
-├── listmodels.py      Notiz-, Filter- und Dict-Modelle
-├── graph.py           radiales Layout für das Netz
-├── highlighter.py     QSyntaxHighlighter mit Serif-Überschriften
-├── theme.py           Papierpaletten, Qt-Palette, Icon-URLs
-├── strings.py         Deutsch/Englisch
-├── migration.py       Import der alten Versionen
-├── icon_provider.py   eingefärbte Lucide-SVGs
+├── database.py        SQLite, FTS5, tags, links, history, canvas positions
+├── markdown.py        Markdown spans, wiki links, HTML preview
+├── controller.py      AppController: slots/properties/models for QML
+├── listmodels.py      note, filter and dictionary models
+├── graph.py           radial layout for the web
+├── highlighter.py     QSyntaxHighlighter with serif headings
+├── theme.py           paper palettes, Qt palette, icon URLs
+├── strings.py         German/English
+├── migration.py       import of older versions
+├── icon_provider.py   tinted Lucide SVGs
 ├── app.py             QGuiApplication + QQmlApplicationEngine
-├── assets/            Icon + Instrument Serif
+├── assets/            icon + Instrument Serif
 └── qml/
-    ├── Main.qml       Fläche, Linsen, Fokus, Overlays
+    ├── Main.qml       canvas, lenses, focus, overlays
     ├── lenses/        AtlasLens, BoardLens, CalendarLens, WebLens
-    ├── components/    Karten, Kommandoleiste, Linsenleiste, Fokus, Margin, …
-    ├── overlays/      Palette, Capture, Einstellungen, Verlauf, Dialoge
-    └── icons/         Lucide-SVGs
+    ├── components/    cards, command bar, lens bar, focus, margin, …
+    ├── overlays/      palette, capture, settings, history, dialogs
+    └── icons/         Lucide SVGs
 ```
 
-- QML kennt kein SQL; die Datenbank kennt keine UI.
-- Der Controller ist die einzige Brücke und hält Modelle, Auswahl und Autosave.
-- Kartenpositionen sind normalisiert in der Datenbank gespeichert, damit sie
-  Fenstergröße und Neustarts überleben.
+- QML knows no SQL; the database knows no UI.
+- The controller is the only bridge and owns models, selection and autosave.
+- Card positions are stored normalised in the database, so they survive window
+  size changes and restarts.
 
-## Tests und Qualität
+## Tests and quality
 
 ```bash
-./check.sh     # oder: make check
+./check.sh     # or: make check
 ```
 
-1. **57 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
-   Einstellungen, Migration, v1→v3-Upgrade, Controller, QML-Vertrag.
-2. **qmllint** über die komplette QML-Oberfläche.
-3. **Headless UI-Smoke-Test** (`tools/ui_check.py`, 33 Prüfungen): Palette,
-   Capture, Einstellungen, Linsenwechsel, Fokus-Blatt, Zen, Suche, Due-Picker,
-   Markdown-Hilfe, Checklisten und QML-Laufzeitfehler.
+1. **57 unit tests**: database (including canvas positions), Markdown,
+   settings, migration, v1→v3 upgrade, controller, QML contract.
+2. **qmllint** over the complete QML interface.
+3. **Headless UI smoke test** (`tools/ui_check.py`, 33 checks): palette,
+   capture, settings, lens switching, focus sheet, zen, search, due picker,
+   Markdown help, checklists and QML runtime errors.
 
-Zusatzwerkzeuge:
+Extra tools:
 
 ```bash
-.venv/bin/python tools/seed_demo.py     # Demo-Daten in .demo/
-.venv/bin/python tools/shoot.py focus   # Screenshot nach screenshots/
+.venv/bin/python tools/seed_demo.py     # demo data in .demo/
+.venv/bin/python tools/shoot.py focus   # screenshot to screenshots/
 ```
 
-## Bewusste Entscheidungen
+## Intentional decisions
 
-- **Räumliche Fläche statt Liste und Seitenleiste:** Erinnerung an Positionen
-  und Nachbarschaften ist stärker als alphabetische Ordnung.
-- **Linsen statt Modi mit eigener Oberfläche:** Board, Kalender und Netz sind
-  Anordnungen derselben Karten, keine getrennten Bereiche.
-- **Fokus-Blatt statt Dauer-Editor:** Der Editor erscheint nur, wenn du ihn
-  brauchst; die Fläche bleibt der Standard.
-- **Tags statt Gruppen:** Notizen können in mehreren Kontexten liegen.
-- **Kein Split-Screen, keine Zeilennummern, keine sieben Themes:** stattdessen
-  eine klare Fläche, zwei vollständige Themes und fünf Akzente.
+- **Spatial canvas instead of list and sidebar:** remembering positions and
+  neighbourhoods is stronger than alphabetical order.
+- **Lenses instead of separate modes:** Board, Calendar and Web are arrangements
+  of the same cards, not separate areas.
+- **Focus sheet instead of a permanent editor:** the editor appears only when
+  needed; the canvas remains the default.
+- **Tags instead of groups:** notes can live in several contexts.
+- **No split screen, no line numbers, no seven themes:** instead a clear canvas,
+  two complete themes and five accents.
 
-## Grenzen und Roadmap
+## Limits and roadmap
 
-- Desktop (Wayland/X11). Eine Android-App ist noch nicht gebaut; der SQLite-Kern
-  ist dafür vorbereitet.
-- Kein Cloud-Sync, keine Konten, keine Telemetrie.
-- Noch keine Bilder/Anhänge, keine Tag-Verwaltung, keine Verschlüsselung.
-- Board-Karten lassen sich per Drag & Drop und über das Statusmenü verschieben.
-- Getestet mit Qt 6.12 / PySide6 6.12 auf CachyOS (KDE/Wayland).
+- Desktop (Wayland/X11). An Android app is not built yet; the SQLite core is
+  prepared for it.
+- No cloud sync, no accounts, no telemetry.
+- No images/attachments, no tag management UI, no encryption yet.
+- Board cards can be moved by drag & drop and via the status menu.
+- Tested with Qt 6.12 / PySide6 6.12 on CachyOS (KDE/Wayland).
 
 ## GitHub
 
 Repository: **https://github.com/netcx604/tinynotes**
 
-Das Repository ist vorbereitet:
-
-- `.github/workflows/ci.yml` – Tests, `qmllint`, UI-Smoke-Test und Wheel-Build
-- Issue-Templates für Bugs und Features
-- Pull-Request-Template
+- `.github/workflows/ci.yml` – tests, `qmllint`, UI smoke test and wheel build
+- issue templates for bugs and features
+- pull request template
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`
-- MIT-Lizenz
+- MIT license
 
-Der Remote ist bereits gesetzt. Nach dem Anlegen des Repos auf GitHub:
-
-```bash
-git push -u origin main
-```
-
-Klonen:
+Clone:
 
 ```bash
 git clone https://github.com/netcx604/tinynotes.git
 ```
 
-## Lizenz
+CI runs on every push and pull request.
 
-MIT. Lucide-Icons: ISC. Instrument Serif: SIL Open Font License.
+## License
+
+MIT. Lucide icons: ISC. Instrument Serif: SIL Open Font License.

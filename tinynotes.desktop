@@ -2,7 +2,9 @@
 Type=Application
 Name=TinyNotes
 GenericName=Notes
-Comment=Lokale Notizen mit Tags, Wiki-Links, Board, Kalender und Wissensgraph
+GenericName[de]=Notizen
+Comment=Local notes with tags, wiki links, board, calendar and knowledge graph
+Comment[de]=Lokale Notizen mit Tags, Wiki-Links, Board, Kalender und Wissensgraph
 Exec=/home/noah/tinynotes/run.sh
 Icon=/home/noah/tinynotes/tinynotes/assets/icon.png
 Terminal=false
