@@ -20,7 +20,7 @@ python3 -m venv .venv
 
 This runs:
 
-- 57 unit tests
+- 63 unit tests
 - `qmllint` over the QML interface
 - the headless UI smoke test (`tools/ui_check.py`)
 
@@ -39,6 +39,18 @@ This runs:
 Unit tests live in `tests/`, UI checks in `tools/ui_check.py`. For new
 interactions, add a test that runs without a real display
 (`QT_QPA_PLATFORM=offscreen`).
+
+## Portable builds
+
+```bash
+.venv/bin/pip install cryptography pyinstaller
+.venv/bin/pyinstaller packaging/tinynotes.spec --distpath dist --workpath build/pyinstaller
+```
+
+The resulting `dist/TinyNotes/` folder is the portable bundle. Tagged releases
+are built for Linux and Windows by `.github/workflows/release.yml`. Portable
+builds always use the encrypted vault and never store a plaintext database
+next to the executable.
 
 ## Commits
 

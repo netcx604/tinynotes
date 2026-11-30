@@ -59,6 +59,25 @@ Item {
                 font.pixelSize: 21
             }
 
+            Item {
+                visible: App.encrypted
+                Layout.preferredWidth: 18
+                Layout.preferredHeight: 28
+
+                HoverHandler { id: lockHover }
+
+                Icon {
+                    anchors.centerIn: parent
+                    name: "lock"
+                    size: 14
+                    color: Theme.c.muted
+                }
+
+                ToolTip.visible: lockHover.hovered
+                ToolTip.text: Strings.text.encrypted
+                ToolTip.delay: 450
+            }
+
             Rectangle {
                 width: 1
                 height: 22

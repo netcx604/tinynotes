@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.1.0 — 2026-11-30
+
+Portable, encrypted releases:
+
+- portable builds for Windows 11 x64 and Linux x86_64 (PyInstaller)
+- encrypted USB vault: AES-256-GCM with a scrypt-derived key
+- the stick contains only `data/vault.tnv`; the working SQLite database lives
+  in the OS temporary directory and is removed on exit
+- first launch creates the vault password; later launches unlock it
+- existing plaintext `data/tinynotes.db` is imported once when a portable vault
+  is created, then removed
+- atomic vault writes with `fsync`; interrupted saves keep the previous vault
+- lock indicator in the command bar
+- GitHub Actions release workflow for portable Linux and Windows assets
+- 6 new vault tests (63 total)
+
+The interface remains the 4.0 Atlas.
+
 ## 4.0.0 — 2026-11-30
 
 Complete interface rebuild as a spatial **Atlas**:

@@ -105,6 +105,8 @@ TEXT: dict[str, tuple[str, str]] = {
     "markdown_hint": ("Markdown · [[Links]] · ☐ Checklisten", "Markdown · [[links]] · ☐ checklists"),
     "saved": ("Gespeichert", "Saved"),
     "saving": ("Speichert …", "Saving …"),
+    "encrypted": ("Verschlüsselt gespeichert", "Stored encrypted"),
+    "vault_save_error": ("Der verschlüsselte Tresor konnte nicht geschrieben werden: {error}", "Could not write the encrypted vault: {error}"),
     # lists and filters
     "all_notes": ("Alle Notizen", "All notes"),
     "pinned": ("Angeheftet", "Pinned"),

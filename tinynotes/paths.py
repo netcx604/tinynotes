@@ -20,6 +20,23 @@ def app_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
+def is_portable() -> bool:
+    """True for the packaged USB builds (PyInstaller) or an explicit override."""
+    if os.environ.get("TINYNOTES_PORTABLE", "").strip().lower() in {"1", "true", "yes"}:
+        return True
+    return bool(getattr(sys, "frozen", False))
+
+
+def vault_required() -> bool:
+    """Portable builds always encrypt; source/installed builds can opt in."""
+    override = os.environ.get("TINYNOTES_VAULT", "").strip().lower()
+    if override in {"1", "true", "yes"}:
+        return True
+    if override in {"0", "false", "no"}:
+        return False
+    return is_portable()
+
+
 def _writable(directory: Path) -> bool:
     try:
         directory.mkdir(parents=True, exist_ok=True)
@@ -51,7 +68,12 @@ def data_dir() -> Path:
 
 
 def resources_dir() -> Path:
-    """Directory that contains ``qml/`` and ``assets/`` (package or checkout)."""
+    """Directory that contains ``qml/`` and ``assets/`` (package, checkout or bundle)."""
+    if getattr(sys, "frozen", False):
+        frozen_root = Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
+        for candidate in (frozen_root / "tinynotes", frozen_root):
+            if (candidate / "qml").is_dir():
+                return candidate
     package = Path(__file__).resolve().parent
     if (package / "qml").is_dir():
         return package

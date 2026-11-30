@@ -65,6 +65,7 @@ class AppController(QObject):
         strings: Strings,
         theme: Theme,
         graph: GraphService,
+        encrypted: bool = False,
         parent: QObject | None = None,
     ) -> None:
         super().__init__(parent)
@@ -74,6 +75,7 @@ class AppController(QObject):
         self.strings = strings
         self.theme = theme
         self.graph = graph
+        self._encrypted = bool(encrypted)
 
         self.library = NoteListModel(self)
         self.notes_proxy = NoteFilterProxy(self)
@@ -258,6 +260,10 @@ class AppController(QObject):
     @Property(bool, notify=currentChanged)
     def hasNote(self) -> bool:  # noqa: N802
         return self._current is not None
+
+    @Property(bool, constant=True)
+    def encrypted(self) -> bool:
+        return self._encrypted
 
     @Property(bool, notify=stateChanged)
     def editable(self) -> bool:
@@ -1233,10 +1239,11 @@ class AppController(QObject):
         return cleaned[:60] or "Notiz"
 
     @Slot()
-    def shutdown(self) -> None:
+    def shutdown(self, *, close_db: bool = True) -> None:
         if self._closed:
             return
         self.saveNow()
         self._save_settings()
         self._closed = True
-        self.db.close()
+        if close_db:
+            self.db.close()

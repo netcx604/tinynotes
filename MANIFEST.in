@@ -1,9 +1,12 @@
 include README.md
+include README.de.md
 include LICENSE
 include CHANGELOG.md
 include CONTRIBUTING.md
 include SECURITY.md
 include CODE_OF_CONDUCT.md
 include requirements.txt
+include packaging/launcher.py
+include packaging/tinynotes.spec
 recursive-include tinynotes/qml *.qml *.svg qmldir
 recursive-include tinynotes/assets *

@@ -13,8 +13,10 @@ upgrade converts its groups into tags.
 
 from __future__ import annotations
 
+import os
 import re
 import sqlite3
+import tempfile
 import time
 from pathlib import Path
 from typing import Callable, Iterable
@@ -117,18 +119,53 @@ NOTE_COLUMNS = """
     n.canvas_x, n.canvas_y
 """
 
+_WRITE_PREFIXES = {
+    "ALTER", "CREATE", "DELETE", "DROP", "INSERT", "REINDEX", "REPLACE", "UPDATE", "VACUUM",
+}
+
 
 class Database:
     def __init__(self, path: Path | str, *, clock: Callable[[], int] | None = None) -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._clock = clock or (lambda: int(time.time()))
+        self._change_callback: Callable[[], None] | None = None
         self._conn = sqlite3.connect(str(self.path), timeout=10)
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA journal_mode=WAL")
         self._conn.execute("PRAGMA synchronous=NORMAL")
         self._conn.execute("PRAGMA foreign_keys=ON")
         self._prepare_schema()
+        self._conn.set_trace_callback(self._trace)
+
+    def set_change_callback(self, callback: Callable[[], None] | None) -> None:
+        """Called after any statement that can modify the database."""
+        self._change_callback = callback
+
+    def _trace(self, statement: str) -> None:
+        if self._change_callback is None:
+            return
+        head = statement.lstrip().split(None, 1)
+        if head and head[0].upper() in _WRITE_PREFIXES:
+            self._change_callback()
+
+    def snapshot(self) -> bytes:
+        """A consistent copy of the database (including WAL) as SQLite bytes."""
+        self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        handle, temporary = tempfile.mkstemp(prefix="tinynotes-snapshot-", suffix=".db")
+        os.close(handle)
+        try:
+            target = sqlite3.connect(temporary)
+            try:
+                self._conn.backup(target)
+            finally:
+                target.close()
+            return Path(temporary).read_bytes()
+        finally:
+            try:
+                os.unlink(temporary)
+            except OSError:
+                pass
 
     # ------------------------------------------------------------- schema
 

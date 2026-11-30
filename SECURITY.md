@@ -3,6 +3,12 @@
 TinyNotes runs entirely locally. There are no accounts, no cloud and no
 telemetry. The database lives in the application's data folder.
 
+Portable Windows/Linux builds encrypt the note database at rest on the USB
+stick with AES-256-GCM and a password-derived scrypt key. The decrypted SQLite
+database exists only in the operating system's temporary directory while the
+app is running. `settings.json` contains UI preferences, not note text. There
+is no password recovery.
+
 ## Reporting
 
 Please do **not** report security issues as a public issue. Contact the address
@@ -15,3 +21,4 @@ issue without exploitable details and ask for a private contact.
 - unexpected network access
 - data loss after a crash or update
 - unsafe opening of links from Markdown
+- vault authentication, password handling or plaintext leakage on the USB stick

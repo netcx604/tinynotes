@@ -61,16 +61,28 @@ def _portable_roots(data_dir: Path) -> list[Path]:
     return roots
 
 
-def import_legacy(db: Database, data_dir: Path) -> ImportResult:
+def import_legacy(db: Database, data_dir: Path, *, include_home: bool = True) -> ImportResult:
     if db.meta_get(IMPORT_MARKER) is not None:
         return ImportResult()
     if db.count() or db.count(trash=True):
         db.meta_set(IMPORT_MARKER, "skipped-existing-notes")
         return ImportResult()
 
-    roots = _portable_roots(data_dir)
-    godot_dirs = paths.legacy_godot_dirs()
-    tk_dirs = [directory for directory in paths.previous_python_dirs() if (directory / "tinynotes.db").is_file()]
+    if include_home:
+        roots = _portable_roots(data_dir)
+        godot_dirs = paths.legacy_godot_dirs()
+        tk_dirs = [
+            directory
+            for directory in paths.previous_python_dirs()
+            if (directory / "tinynotes.db").is_file()
+        ]
+    else:
+        # A USB stick should not silently pull notes from the host computer.
+        roots = [data_dir] if (
+            (data_dir / "notes").is_dir() or (data_dir / "notes.json").is_file()
+        ) else []
+        godot_dirs = []
+        tk_dirs = []
 
     if not roots and not godot_dirs and not tk_dirs:
         return ImportResult()

@@ -91,6 +91,7 @@ Weitere Aufnahmen: `screenshots/palette.png`, `settings.png`, `capture.png`,
 - Suche, Archiv, Papierkorb und Menü in der schwebenden Kommandoleiste
 - Deutsch und Englisch, Hell/Dunkel/System, fünf Akzente, Schriftgröße 12–22 px
 - lokale SQLite-Datenbank mit FTS5, keine Cloud, keine Telemetrie
+- portable Windows-11-/Linux-Builds mit verschlüsseltem USB-Tresor
 
 ## Starten
 
@@ -116,18 +117,66 @@ tinynotes
 
 Legt Starter, Icon und den Befehl `tinynotes` in `~/.local/bin` an.
 
+## Portable USB-Builds (Windows 11 / Linux)
+
+Die portablen Builds hängen am [aktuellen Release](https://github.com/netcx604/tinynotes/releases):
+
+- `TinyNotes-4.1.0-Windows-x64.zip`
+- `TinyNotes-4.1.0-Linux-x86_64.tar.gz`
+
+Archiv direkt auf einen USB-Stick entpacken und starten:
+
+| System | Start |
+|---|---|
+| Windows 11 | `TinyNotes\TinyNotes.exe` |
+| Linux | `TinyNotes/TinyNotes` |
+
+Beim ersten Start fragt TinyNotes nach einem Tresor-Passwort (mindestens 8
+Zeichen). Danach liegt auf dem Stick nur noch `data/vault.tnv`, ein mit
+AES-256-GCM verschlüsselter Schnappschuss. Die SQLite-Datenbank wird während
+der Laufzeit in das temporäre Verzeichnis des Betriebssystems entschlüsselt
+und beim Beenden gelöscht. Auf dem Stick selbst landet keine Klartext-Datenbank.
+
+- Das Passwort wird nirgends gespeichert. **Ohne Passwort gibt es keine
+  Wiederherstellung.**
+- `data/vault.tnv` sichern; darin steckt die komplette Notizdatenbank.
+- Pro Stick immer nur eine TinyNotes-Instanz laufen lassen.
+- Die Windows-Datei ist nicht signiert; SmartScreen kann warnen:
+  **Weitere Informationen → Trotzdem ausführen**.
+- Die Linux-Builds sind für x86_64. Falls das Archiv das Ausführungsrecht
+  verloren hat: `chmod +x TinyNotes`.
+
 ## Daten
 
 | Datei | Inhalt |
 |---|---|
-| `data/tinynotes.db` | Notizen, Tags, Links, Verlauf, Kartenpositionen (SQLite/WAL) |
+| `data/vault.tnv` | verschlüsselter portabler Tresor (AES-256-GCM) |
+| `data/tinynotes.db` | unverschlüsselte Datenbank für Quell-/Installationsbetrieb |
 | `data/settings.json` | Theme, Akzent, Sprache, Fenster, letzte Notiz |
 | `~/.local/share/tinynotes/` | Fallback, wenn das Programmverzeichnis nicht schreibbar ist |
 
-Beim ersten Start werden alte TinyNotes-Daten einmalig importiert:
-Godot-/Portable-Ordner (`notes/*.txt`, `groups.json`, `notes.json`) und die
-SQLite-Datenbank der Tkinter-Zwischenversion. Danach wird ein Marker gesetzt.
-Backup: TinyNotes schließen und `data/` kopieren.
+Beim ersten Start werden alte TinyNotes-Daten einmalig aus dem portablen
+Datenordner importiert (`notes/*.txt`, `groups.json`, `notes.json`).
+Quell- und Installations-Builds schauen zusätzlich in die Godot-/Portable-
+Ordner und die SQLite-Datenbank der Tkinter-Zwischenversion im Home-Verzeichnis.
+Danach wird ein Marker gesetzt. Backup: TinyNotes schließen und `data/`
+kopieren.
+
+### Verschlüsselung
+
+Portable Builds verlangen immer einen Tresor. Quell- und Installations-Builds
+nutzen weiter `data/tinynotes.db`, außer du aktivierst den Tresor mit
+`TINYNOTES_VAULT=1`.
+
+Der Tresor verwendet:
+
+- scrypt (N=2¹⁵, r=8, p=1) für den 256-Bit-Schlüssel aus dem Passwort
+- AES-256-GCM mit zufälligem Salt und Nonce für jeden Schnappschuss
+- atomisches Ersetzen plus `fsync`; ein abgebrochenes Speichern behält den
+  vorherigen Tresor
+- keine Klartext-Notizen in `vault.tnv`, im Dateinamen oder daneben
+
+`settings.json` enthält nur Oberflächen-Einstellungen, keinen Notiztext.
 
 ## Tastenkürzel
 
@@ -160,8 +209,9 @@ tinynotes/
 ├── theme.py           Papierpaletten, Qt-Palette, Icon-URLs
 ├── strings.py         Deutsch/Englisch
 ├── migration.py       Import der alten Versionen
+├── vault.py           AES-GCM-Tresor für portable Builds
 ├── icon_provider.py   eingefärbte Lucide-SVGs
-├── app.py             QGuiApplication + QQmlApplicationEngine
+├── app.py             QApplication + QQmlApplicationEngine
 ├── assets/            Icon + Instrument Serif
 └── qml/
     ├── Main.qml       Fläche, Linsen, Fokus, Overlays
@@ -182,8 +232,9 @@ tinynotes/
 ./check.sh     # oder: make check
 ```
 
-1. **57 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
-   Einstellungen, Migration, v1→v3-Upgrade, Controller, QML-Vertrag.
+1. **63 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
+   Einstellungen, Migration, v1→v3-Upgrade, Controller, Tresor-Verschlüsselung,
+   QML-Vertrag.
 2. **qmllint** über die komplette QML-Oberfläche.
 3. **Headless UI-Smoke-Test** (`tools/ui_check.py`, 33 Prüfungen): Palette,
    Capture, Einstellungen, Linsenwechsel, Fokus-Blatt, Zen, Suche, Due-Picker,
@@ -210,12 +261,16 @@ Zusatzwerkzeuge:
 
 ## Grenzen und Roadmap
 
-- Desktop (Wayland/X11). Eine Android-App ist noch nicht gebaut; der SQLite-Kern
-  ist dafür vorbereitet.
+- Desktop (Wayland/X11, mit portablem Windows-11-Build). Eine Android-App ist
+  noch nicht gebaut; der SQLite-Kern ist dafür vorbereitet.
 - Kein Cloud-Sync, keine Konten, keine Telemetrie.
-- Noch keine Bilder/Anhänge, keine Tag-Verwaltung, keine Verschlüsselung.
+- Noch keine Bilder/Anhänge und keine Tag-Verwaltung.
+- Noch keinen Dialog zum Ändern des Passworts und keine automatische Sperre;
+  für einen neuen Schlüssel einen neuen Tresor anlegen und Notizen dorthin
+  übernehmen.
 - Board-Karten lassen sich per Drag & Drop und über das Statusmenü verschieben.
-- Getestet mit Qt 6.12 / PySide6 6.12 auf CachyOS (KDE/Wayland).
+- Getestet mit Qt 6.12 / PySide6 6.12 auf CachyOS (KDE/Wayland); portable
+  Builds entstehen per GitHub Actions für Linux x86_64 und Windows 11 x64.
 
 ## GitHub
 
@@ -224,6 +279,8 @@ Repository: **https://github.com/netcx604/tinynotes**
 Das Repository ist vorbereitet:
 
 - `.github/workflows/ci.yml` – Tests, `qmllint`, UI-Smoke-Test und Wheel-Build
+- `.github/workflows/release.yml` – portable Linux-/Windows-Builds und
+  Release-Dateien
 - Issue-Templates für Bugs und Features
 - Pull-Request-Template
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`

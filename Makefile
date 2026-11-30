@@ -1,6 +1,6 @@
 PYTHON := .venv/bin/python
 
-.PHONY: run test lint check screens install wheel
+.PHONY: run test lint check screens install wheel portable
 
 run:
 	./run.sh
@@ -26,3 +26,6 @@ install:
 
 wheel:
 	$(PYTHON) -m pip wheel . --no-deps -w dist
+
+portable:
+	.venv/bin/pyinstaller packaging/tinynotes.spec --distpath dist --workpath build/pyinstaller --noconfirm

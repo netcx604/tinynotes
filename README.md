@@ -90,6 +90,7 @@ More captures: `screenshots/palette.png`, `settings.png`, `capture.png`,
 - search, archive, trash and menu in the floating command bar
 - German and English, light/dark/system, five accents, font size 12–22 px
 - local SQLite database with FTS5, no cloud, no telemetry
+- portable Windows 11 / Linux builds with an encrypted USB vault
 
 ## Running
 
@@ -115,18 +116,62 @@ tinynotes
 
 Creates a launcher, an icon and the `tinynotes` command in `~/.local/bin`.
 
+## Portable USB builds (Windows 11 / Linux)
+
+Portable builds are attached to the [latest release](https://github.com/netcx604/tinynotes/releases):
+
+- `TinyNotes-4.1.0-Windows-x64.zip`
+- `TinyNotes-4.1.0-Linux-x86_64.tar.gz`
+
+Extract the archive directly onto a USB stick and start the app:
+
+| System | Start |
+|---|---|
+| Windows 11 | `TinyNotes\TinyNotes.exe` |
+| Linux | `TinyNotes/TinyNotes` |
+
+On the first launch, TinyNotes asks for a vault password (at least 8
+characters). From then on the stick contains only `data/vault.tnv`, an
+AES-256-GCM encrypted snapshot. The SQLite database is decrypted into the
+operating system's temporary directory while TinyNotes is running and removed
+on exit. The stick itself never receives the plaintext database.
+
+- The password is not stored anywhere. **There is no recovery if you lose it.**
+- Back up `data/vault.tnv`; it is the complete note database.
+- Run one TinyNotes instance per stick at a time.
+- The Windows executable is unsigned, so SmartScreen may show a warning:
+  choose **More info → Run anyway**.
+- Linux builds target x86_64. Mark the binary executable if your archive tool
+  lost the permission bit: `chmod +x TinyNotes`.
+
 ## Data
 
 | File | Contents |
 |---|---|
-| `data/tinynotes.db` | notes, tags, links, history, canvas positions (SQLite/WAL) |
+| `data/vault.tnv` | encrypted portable vault (AES-256-GCM) |
+| `data/tinynotes.db` | unencrypted database for source/installed builds |
 | `data/settings.json` | theme, accent, language, window, last note |
 | `~/.local/share/tinynotes/` | fallback if the program directory is not writable |
 
-On first start, old TinyNotes data is imported once:
-Godot/portable folders (`notes/*.txt`, `groups.json`, `notes.json`) and the
-SQLite database of the intermediate Tkinter version. A marker is written
+On first start, old TinyNotes data is imported once from the portable data
+folder (`notes/*.txt`, `groups.json`, `notes.json`). Source and installed
+builds additionally look at the Godot/portable folders and the SQLite database
+of the intermediate Tkinter version in the home directory. A marker is written
 afterwards. Backup: close TinyNotes and copy `data/`.
+
+### Encryption
+
+Portable builds always require a vault. Source and installed builds keep using
+`data/tinynotes.db` unless you opt in with `TINYNOTES_VAULT=1`.
+
+The vault uses:
+
+- scrypt (N=2¹⁵, r=8, p=1) to derive a 256-bit key from the password
+- AES-256-GCM with a random salt and nonce for every snapshot
+- atomic replace plus `fsync`, so an interrupted save keeps the previous vault
+- no plaintext notes in `vault.tnv`, in its filename, or next to it
+
+`settings.json` only contains UI preferences, not note text.
 
 ## Keyboard shortcuts
 
@@ -159,8 +204,9 @@ tinynotes/
 ├── theme.py           paper palettes, Qt palette, icon URLs
 ├── strings.py         German/English
 ├── migration.py       import of older versions
+├── vault.py           AES-GCM vault for portable builds
 ├── icon_provider.py   tinted Lucide SVGs
-├── app.py             QGuiApplication + QQmlApplicationEngine
+├── app.py             QApplication + QQmlApplicationEngine
 ├── assets/            icon + Instrument Serif
 └── qml/
     ├── Main.qml       canvas, lenses, focus, overlays
@@ -181,8 +227,9 @@ tinynotes/
 ./check.sh     # or: make check
 ```
 
-1. **57 unit tests**: database (including canvas positions), Markdown,
-   settings, migration, v1→v3 upgrade, controller, QML contract.
+1. **63 unit tests**: database (including canvas positions), Markdown,
+   settings, migration, v1→v3 upgrade, controller, vault encryption, QML
+   contract.
 2. **qmllint** over the complete QML interface.
 3. **Headless UI smoke test** (`tools/ui_check.py`, 33 checks): palette,
    capture, settings, lens switching, focus sheet, zen, search, due picker,
@@ -209,18 +256,23 @@ Extra tools:
 
 ## Limits and roadmap
 
-- Desktop (Wayland/X11). An Android app is not built yet; the SQLite core is
-  prepared for it.
+- Desktop (Wayland/X11, Windows 11 portable build). An Android app is not
+  built yet; the SQLite core is prepared for it.
 - No cloud sync, no accounts, no telemetry.
-- No images/attachments, no tag management UI, no encryption yet.
+- No images/attachments and no tag management UI.
+- No password-change screen or automatic lock yet; create a new vault if you
+  need to rotate the password and import your notes there.
 - Board cards can be moved by drag & drop and via the status menu.
-- Tested with Qt 6.12 / PySide6 6.12 on CachyOS (KDE/Wayland).
+- Tested with Qt 6.12 / PySide6 6.12 on CachyOS (KDE/Wayland); portable builds
+  are produced by GitHub Actions for Linux x86_64 and Windows 11 x64.
 
 ## GitHub
 
 Repository: **https://github.com/netcx604/tinynotes**
 
 - `.github/workflows/ci.yml` – tests, `qmllint`, UI smoke test and wheel build
+- `.github/workflows/release.yml` – portable Linux/Windows builds and release
+  assets
 - issue templates for bugs and features
 - pull request template
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`
