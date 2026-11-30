@@ -176,7 +176,7 @@ tinynotes/
 ## Tests und Qualität
 
 ```bash
-./check.sh
+./check.sh     # oder: make check
 ```
 
 1. **57 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
