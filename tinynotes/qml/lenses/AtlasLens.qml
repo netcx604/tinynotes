@@ -109,7 +109,10 @@ Item {
         }
 
         onPressed: forceActiveFocus()
-        onDoubleClicked: App.newNoteAt(mouse.x / width, mouse.y / height)
+        onDoubleClicked: App.newNoteAt(
+            (mouse.x - lens.panX) / (lens.zoom * width),
+            (mouse.y - lens.panY) / (lens.zoom * height)
+        )
         Keys.onPressed: function(event) {
             if (event.key === Qt.Key_Left) {
                 navigate(-1, 0)

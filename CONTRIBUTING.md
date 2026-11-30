@@ -20,7 +20,7 @@ python3 -m venv .venv
 
 Das prüft:
 
-- 56 Unit-Tests
+- 57 Unit-Tests
 - `qmllint` über die QML-Oberfläche
 - den headless UI-Smoke-Test (`tools/ui_check.py`)
 
