@@ -241,6 +241,67 @@ def main() -> int:
         QTest.qWait(350)
         check(str(body.property("text")).startswith("☑"), "click toggles a checklist item")
 
+        # Markdown formatting shortcuts and the editor context menu.
+        body.setProperty("text", "Hallo")
+        body.setProperty("cursorPosition", 5)
+        body.forceActiveFocus()
+        QTest.qWait(200)
+        QTest.keyClick(window, Qt.Key.Key_B, Qt.KeyboardModifier.ControlModifier)
+        QTest.qWait(300)
+        check(body.property("text") == "Hallo**fett**", "Ctrl+B inserts bold Markdown")
+        QTest.keyClick(window, Qt.Key.Key_9,
+                      Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier)
+        QTest.qWait(300)
+        check(str(body.property("text")).startswith("☐ "), "Ctrl+Shift+9 inserts a checklist")
+
+        body.setProperty("text", "Titel")
+        body.setProperty("cursorPosition", 5)
+        body.forceActiveFocus()
+        QTest.qWait(200)
+        QTest.keyClick(window, Qt.Key.Key_2,
+                      Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.AltModifier)
+        QTest.qWait(300)
+        check(body.property("text") == "## Titel", "Ctrl+Alt+2 inserts a heading")
+
+        body.setProperty("text", "Text")
+        body.setProperty("cursorPosition", 4)
+        body.forceActiveFocus()
+        QTest.qWait(200)
+        QTest.keyClick(window, Qt.Key.Key_L,
+                      Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier)
+        QTest.qWait(300)
+        check("[[Notiztitel]]" in str(body.property("text")),
+              "Ctrl+Shift+L inserts a wiki link")
+
+        rect = body.positionToRectangle(0)
+        body_point = body.mapToScene(QPointF(rect.x() + 3, rect.y() + rect.height() / 2))
+        QTest.mouseClick(window, Qt.MouseButton.RightButton, Qt.KeyboardModifier.NoModifier,
+                         QPoint(int(body_point.x()), int(body_point.y())))
+        QTest.qWait(350)
+        editor_menu = child("editorMenu")
+        check(editor_menu.property("visible"), "right-click opens the editor menu")
+        markdown_submenu = child("editorMarkdownMenu")
+        check(markdown_submenu.property("title") == "Markdown einfügen",
+              "editor menu has a Markdown submenu")
+        QTest.keyClick(window, Qt.Key.Key_Escape)
+        QTest.qWait(300)
+        check(not editor_menu.property("visible"), "Escape closes the editor menu")
+
+        QTest.keyClick(window, Qt.Key.Key_F1)
+        QTest.qWait(350)
+        shortcuts = child("shortcutsSheet")
+        check(shortcuts.property("visible"), "F1 opens the keyboard shortcuts")
+        QTest.keyClick(window, Qt.Key.Key_Escape)
+        QTest.qWait(350)
+
+        QTest.keyClick(window, Qt.Key.Key_G,
+                      Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier)
+        QTest.qWait(500)
+        check(controller.currentNote["title"] == "Markdown-Handbuch",
+              "Ctrl+Shift+G opens the Markdown guide as a note")
+        QTest.keyClick(window, Qt.Key.Key_Escape)
+        QTest.qWait(350)
+
         controller.saveNow()
         window.setVisible(False)
         window.deleteLater()

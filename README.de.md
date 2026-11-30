@@ -77,7 +77,11 @@ Weitere Aufnahmen: `screenshots/palette.png`, `settings.png`, `capture.png`,
 - **Atlas:** freie räumliche Anordnung
 
 ### Fokus und Bearbeiten
-- Markdown mit Live-Hervorhebung, Vorschau und Checklisten
+- Markdown mit Live-Hervorhebung, Vorschau, Tabellen, Fußnoten, Definitionen,
+  Durchstreichen und Checklisten
+- Rechtsklick-Menü mit Ausschneiden/Kopieren/Einfügen und einem Untermenü
+  **Markdown einfügen** für Links, Wiki-Links, Checklisten, Listen, Tabellen,
+  Code und Überschriften
 - Klick auf ☐/☑ schaltet den Punkt um; Enter führt Listen fort
 - Suche im Text (`Strg+Shift+F`) mit Trefferzähler
 - Autosave, Wort-/Zeichenzähler, Lesezeit
@@ -90,6 +94,7 @@ Weitere Aufnahmen: `screenshots/palette.png`, `settings.png`, `capture.png`,
 - Schnellerfassung (`Strg+Shift+N`)
 - Suche, Archiv, Papierkorb und Menü in der schwebenden Kommandoleiste
 - Deutsch und Englisch, Hell/Dunkel/System, fünf Akzente, Schriftgröße 12–22 px
+- editierbare Markdown-Handbuch-Notiz mit Syntax- und Tastenkürzel-Referenz
 - lokale SQLite-Datenbank mit FTS5, keine Cloud, keine Telemetrie
 - portable Windows-11-/Linux-Builds mit verschlüsseltem USB-Tresor
 
@@ -119,7 +124,7 @@ Legt Starter, Icon und den Befehl `tinynotes` in `~/.local/bin` an.
 
 ## Windows 11
 
-`TinyNotes-4.2.0-Windows-x64-Setup.exe` vom
+`TinyNotes-4.3.0-Windows-x64-Setup.exe` vom
 [aktuellen Release](https://github.com/netcx604/tinynotes/releases) laden und
 ausführen. Der Installer legt einen Startmenü-Eintrag, optional eine
 Desktop-Verknüpfung und installiert TinyNotes unter `Program Files`.
@@ -135,9 +140,9 @@ Version legt den verschlüsselten Tresor unter
 
 Die portablen Builds hängen am [aktuellen Release](https://github.com/netcx604/tinynotes/releases):
 
-- `TinyNotes-4.2.0-Windows-x64.zip`
-- `TinyNotes-4.2.0-Linux-x86_64.tar.gz`
-- `TinyNotes-4.2.0-Windows-x64-Setup.exe` (Installer, nicht portabel)
+- `TinyNotes-4.3.0-Windows-x64.zip`
+- `TinyNotes-4.3.0-Linux-x86_64.tar.gz`
+- `TinyNotes-4.3.0-Windows-x64-Setup.exe` (Installer, nicht portabel)
 
 Archiv direkt auf einen USB-Stick entpacken und starten:
 
@@ -209,9 +214,22 @@ Der Tresor verwendet:
 | `Strg+1 … 4` | Atlas / Board / Kalender / Netz |
 | `Strg+S` | sofort speichern |
 | `F11` | Zen-Modus |
+| `F1` | Tastenkürzel |
+| `Strg+Shift+M` | Markdown-Hilfe |
+| `Strg+Shift+G` | Markdown-Handbuch als Notiz |
+| `Strg+Shift+H` | Verlauf |
+| `Strg+Shift+E` | Notiz exportieren |
+| `Strg+Shift+D` | Notiz duplizieren |
+| `Strg+B` / `Strg+I` | fett / kursiv |
+| `Strg+Shift+X` | durchgestrichen |
+| `Strg+Shift+C` / `Strg+Shift+K` | Inline-Code / Codeblock |
+| `Strg+Shift+L` / `Strg+Shift+U` | Wiki-Link / Web-Link |
+| `Strg+Shift+7/8/9` | nummerierte Liste / Aufzählung / Checkliste |
+| `Strg+Alt+1/2/3` | Überschrift 1 / 2 / 3 |
+| `Strg+Shift+T/Q/R` | Tabelle / Zitat / Trennlinie |
 | `Pfeiltasten` | nächste Karte in Richtung auswählen |
-| `Enter` | ausgewählte Karte öffnen |
-| `Esc` | Overlay oder Fokus-Blatt schließen |
+| `Enter` | Karte öffnen; in Listen fortsetzen |
+| `Esc` | Overlay, Menü oder Fokus-Blatt schließen |
 | `Strg+,` | Einstellungen |
 | `Strg+Q` | beenden |
 
@@ -221,6 +239,7 @@ Der Tresor verwendet:
 tinynotes/
 ├── database.py        SQLite, FTS5, Tags, Links, Verlauf, Canvas-Positionen
 ├── markdown.py        Markdown-Spans, Wiki-Links, HTML-Vorschau
+├── markdown_guide.py  eingebaute, editierbare Markdown-Referenznotiz
 ├── controller.py      AppController: Slots/Properties/Modelle für QML
 ├── listmodels.py      Notiz-, Filter- und Dict-Modelle
 ├── graph.py           radiales Layout für das Netz
@@ -251,13 +270,15 @@ tinynotes/
 ./check.sh     # oder: make check
 ```
 
-1. **66 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
-   Einstellungen, Migration, v1→v3-Upgrade, Controller, Tresor-Verschlüsselung,
+1. **70 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown
+   (inkl. Tabellen, Fußnoten und Durchstreichen), Einstellungen, Migration,
+   v1→v3-Upgrade, Controller, Markdown-Handbuch, Tresor-Verschlüsselung,
    QML-Vertrag.
 2. **qmllint** über die komplette QML-Oberfläche.
-3. **Headless UI-Smoke-Test** (`tools/ui_check.py`, 33 Prüfungen): Palette,
+3. **Headless UI-Smoke-Test** (`tools/ui_check.py`, 42 Prüfungen): Palette,
    Capture, Einstellungen, Linsenwechsel, Fokus-Blatt, Zen, Suche, Due-Picker,
-   Markdown-Hilfe, Checklisten und QML-Laufzeitfehler.
+   Markdown-Hilfe, Checklisten, Formatierungs-Shortcuts, Rechtsklick-Menü,
+   Tastenkürzel, Markdown-Handbuch und QML-Laufzeitfehler.
 
 Zusatzwerkzeuge:
 

@@ -69,6 +69,24 @@ TEXT: dict[str, tuple[str, str]] = {
     "add": ("Hinzufügen", "Add"),
     "remove": ("Entfernen", "Remove"),
     "copy": ("Kopieren", "Copy"),
+    "cut": ("Ausschneiden", "Cut"),
+    "paste": ("Einfügen", "Paste"),
+    "select_all": ("Alles auswählen", "Select all"),
+    "insert_markdown": ("Markdown einfügen", "Insert Markdown"),
+    "md_link": ("Link …", "Link …"),
+    "md_wiki": ("Wiki-Link …", "Wiki link …"),
+    "md_checklist": ("Checkliste", "Checklist"),
+    "md_bullet": ("Aufzählung", "Bullet list"),
+    "md_numbered": ("Nummerierte Liste", "Numbered list"),
+    "md_quote": ("Zitat", "Quote"),
+    "md_heading1": ("Überschrift 1", "Heading 1"),
+    "md_heading2": ("Überschrift 2", "Heading 2"),
+    "md_heading3": ("Überschrift 3", "Heading 3"),
+    "md_inline_code": ("Inline-Code", "Inline code"),
+    "md_code_block": ("Codeblock", "Code block"),
+    "md_table": ("Tabelle", "Table"),
+    "md_divider": ("Trennlinie", "Divider"),
+    "open_as_note": ("Als Notiz öffnen", "Open as note"),
     "status": ("Status", "Status"),
     "status_idea": ("Idee", "Idea"),
     "status_doing": ("In Arbeit", "In progress"),
@@ -199,6 +217,30 @@ TEXT: dict[str, tuple[str, str]] = {
     "shortcut_find": ("Im Text suchen", "Find in text"),
     "shortcut_undo": ("Rückgängig / Wiederholen", "Undo / redo"),
     "shortcut_close": ("Dialog schließen", "Close dialog"),
+    "shortcut_md_help": ("Markdown-Hilfe öffnen", "Open Markdown help"),
+    "shortcut_md_guide": ("Markdown-Handbuch als Notiz", "Markdown guide as a note"),
+    "shortcut_history": ("Verlauf anzeigen", "Show history"),
+    "shortcut_export": ("Notiz exportieren", "Export note"),
+    "shortcut_duplicate": ("Notiz duplizieren", "Duplicate note"),
+    "shortcut_bold": ("fett", "bold"),
+    "shortcut_italic": ("kursiv", "italic"),
+    "shortcut_strike": ("durchgestrichen", "strikethrough"),
+    "shortcut_inline_code": ("Inline-Code", "inline code"),
+    "shortcut_code_block": ("Codeblock", "code block"),
+    "shortcut_wiki": ("Wiki-Link einfügen", "Insert wiki link"),
+    "shortcut_link": ("Web-Link einfügen", "Insert web link"),
+    "shortcut_checklist": ("Checkliste einfügen", "Insert checklist"),
+    "shortcut_bullet": ("Aufzählung einfügen", "Insert bullet list"),
+    "shortcut_numbered": ("Nummerierte Liste einfügen", "Insert numbered list"),
+    "shortcut_heading": ("Überschrift 1 / 2 / 3", "Heading 1 / 2 / 3"),
+    "shortcut_table": ("Tabelle einfügen", "Insert table"),
+    "shortcut_quote": ("Zitat einfügen", "Insert quote"),
+    "shortcut_divider": ("Trennlinie einfügen", "Insert divider"),
+    "shortcut_continue": ("Liste / Checkliste fortsetzen", "Continue list / checklist"),
+    "shortcut_toggle_check": ("Checkbox anklicken", "Click a checkbox to toggle it"),
+    "shortcuts_global": ("Allgemein", "General"),
+    "shortcuts_editor": ("Im Editor", "In the editor"),
+    "shortcuts_markdown": ("Markdown einfügen", "Insert Markdown"),
     "export_success": ("Notiz exportiert", "Note exported"),
     "export_failed": ("Export fehlgeschlagen: {error}", "Export failed: {error}"),
     "export_dialog": ("Notiz exportieren", "Export note"),
@@ -211,14 +253,139 @@ TEXT: dict[str, tuple[str, str]] = {
     "matches": ("Treffer", "matches"),
     "markdown_help": ("Markdown-Hilfe", "Markdown help"),
     "cmd_markdown": ("Markdown-Hilfe öffnen", "Open Markdown help"),
+    "cmd_md_guide": ("Markdown-Handbuch als Notiz öffnen", "Open Markdown guide as a note"),
     "version": ("Version {version}", "Version {version}"),
     "md_intro": (
-        "Markdown ist optional und wird beim Tippen hervorgehoben. Links fragen vor dem Öffnen nach. Checklisten lassen sich anklicken; Enter setzt Listen fort.",
-        "Markdown is optional and highlighted while typing. Links ask before opening. Click a checklist item to toggle it; Enter continues lists.",
+        "Markdown ist optional und wird beim Tippen hervorgehoben. Überschriften, Listen, Checklisten, Tabellen, Code, Zitate, Trennlinien, Web-Links und [[Wiki-Links]] funktionieren direkt. Rechtsklick im Editor öffnet ein Menü mit Ausschneiden, Kopieren, Einfügen und einem Untermenü zum Einfügen von Markdown. Die vollständige Referenz lässt sich als eigene Notiz öffnen.",
+        "Markdown is optional and highlighted while typing. Headings, lists, checklists, tables, code, quotes, dividers, web links and [[wiki links]] work directly. Right-click in the editor for Cut, Copy, Paste and an Insert Markdown submenu. The full reference can be opened as a note.",
     ),
     "md_examples": (
-        "# Überschrift\n## Unterüberschrift\n\n**fett**   *kursiv*   ~~durchgestrichen~~\n`Code`\n\n- Listenpunkt\n- Noch einer\n\n1. Nummeriert\n2. Zählt auch\n\n> Zitat\n\n[Linktext](https://example.com)\n\n[[Wiki-Link]]\n\n☐ offene Aufgabe\n☑ erledigte Aufgabe",
-        "# Heading\n## Subheading\n\n**bold**   *italic*   ~~strikethrough~~\n`code`\n\n- list item\n- another one\n\n1. numbered\n2. counts too\n\n> quote\n\n[link text](https://example.com)\n\n[[wiki link]]\n\n☐ open task\n☑ done task",
+        """# Überschriften
+# H1   ## H2   ### H3
+
+## Hervorhebung
+**fett**   *kursiv*   ~~durchgestrichen~~   `Inline-Code`
+
+## Listen und Checklisten
+- Aufzählung
+  - Unterpunkt
+1. Erster Schritt
+2. Zweiter Schritt
+☐ offene Aufgabe
+☑ erledigte Aufgabe
+
+Enter setzt Listen und Checklisten fort; ein Klick auf ☐ schaltet die Aufgabe um.
+
+## Links
+[Linktext](https://example.com)
+[[Wiki-Link zu einer Notiz]]
+
+## Tabelle
+| Bereich | Zweck |
+| --- | --- |
+| Atlas | Karten auf der Fläche |
+| Board | Statusspalten |
+
+## Definition und Fußnote
+Begriff
+: Kurze Definition
+
+Text[^1]
+
+[^1]: Diese Fußnote erscheint am Ende.
+
+## Code
+Inline: `let answer = 42`
+
+```python
+def greet(name):
+    return f"Hallo, {name}!"
+```
+
+## Zitat und Trennlinie
+> Ein Zitat kann mehrere Zeilen umfassen.
+
+---
+
+## Rechtsklick-Menü
+Ausschneiden · Kopieren · Einfügen · Alles auswählen
+Markdown einfügen → Link, Wiki-Link, Checkliste, Listen, Zitat,
+Überschrift, Code, Tabelle, Trennlinie
+
+## Tastenkürzel im Editor
+Strg+B fett · Strg+I kursiv · Strg+Umschalt+X durchgestrichen
+Strg+Umschalt+C Inline-Code · Strg+Umschalt+K Codeblock
+Strg+Umschalt+L Wiki-Link · Strg+Umschalt+U Web-Link
+Strg+Umschalt+7/8/9 nummeriert / Aufzählung / Checkliste
+Strg+Alt+1/2/3 Überschrift · Strg+Umschalt+T Tabelle
+Strg+Umschalt+Q Zitat · Strg+Umschalt+R Trennlinie
+
+## Globale Hilfe
+F1 Tastenkürzel · Strg+Umschalt+M Markdown-Hilfe
+Strg+Umschalt+G Markdown-Handbuch als Notiz""",
+        """# Headings
+# H1   ## H2   ### H3
+
+## Emphasis
+**bold**   *italic*   ~~strikethrough~~   `inline code`
+
+## Lists and checklists
+- Bullet
+  - Nested bullet
+1. First step
+2. Second step
+☐ open task
+☑ completed task
+
+Enter continues lists and checklists; click ☐ to toggle a task.
+
+## Links
+[Link text](https://example.com)
+[[Wiki link to a note]]
+
+## Table
+| Area | Purpose |
+| --- | --- |
+| Atlas | Cards on the canvas |
+| Board | Status columns |
+
+## Definition and footnote
+Term
+: Short definition
+
+Text[^1]
+
+[^1]: This footnote appears at the end.
+
+## Code
+Inline: `let answer = 42`
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+```
+
+## Quote and divider
+> A quote can span several lines.
+
+---
+
+## Right-click menu
+Cut · Copy · Paste · Select all
+Insert Markdown → link, wiki link, checklist, lists, quote,
+heading, code, table, divider
+
+## Editor shortcuts
+Ctrl+B bold · Ctrl+I italic · Ctrl+Shift+X strikethrough
+Ctrl+Shift+C inline code · Ctrl+Shift+K code block
+Ctrl+Shift+L wiki link · Ctrl+Shift+U web link
+Ctrl+Shift+7/8/9 numbered / bullet / checklist
+Ctrl+Alt+1/2/3 heading · Ctrl+Shift+T table
+Ctrl+Shift+Q quote · Ctrl+Shift+R divider
+
+## Global help
+F1 shortcuts · Ctrl+Shift+M Markdown help
+Ctrl+Shift+G Markdown guide as a note""",
     ),
 }
 

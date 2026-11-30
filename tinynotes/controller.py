@@ -18,6 +18,7 @@ from PySide6.QtCore import Property, QObject, QTimer, Signal, Slot
 from PySide6.QtWidgets import QFileDialog
 
 from . import markdown
+from .markdown_guide import guide as markdown_guide
 from .database import Database
 from .models import Note
 from .graph import GraphService
@@ -577,6 +578,46 @@ class AppController(QObject):
     def newNoteHere(self) -> None:  # noqa: N802
         self.newNote("idea")
 
+    @Slot()
+    def createMarkdownGuide(self) -> None:  # noqa: N802
+        """Open the editable Markdown reference note (create it once)."""
+        title, body = markdown_guide(self.strings.language)
+        self._flush_before_switch()
+        self._clear_filters()
+        if self._mode != "active":
+            self._mode = "active"
+            self.modeChanged.emit()
+        guide_id = self.db.meta_get("markdown_guide_id")
+        if guide_id:
+            try:
+                existing = self.db.get_note(int(guide_id))
+            except ValueError:
+                existing = None
+            if existing is not None and not existing.in_trash:
+                if existing.archived:
+                    self.db.set_archived(existing.id, False)
+                self.openNote(existing.id)
+                return
+        existing = self.db.get_by_title(title)
+        if existing is not None:
+            if existing.archived:
+                self.db.set_archived(existing.id, False)
+            self.db.meta_set("markdown_guide_id", str(existing.id))
+            self.openNote(existing.id)
+            return
+        x, y = self._next_canvas_position()
+        tags = ("markdown", "hilfe") if self.strings.language == "de" else ("markdown", "help")
+        note = self.db.create_note(
+            title,
+            body,
+            tags=tags,
+            canvas_x=x,
+            canvas_y=y,
+        )
+        self.db.meta_set("markdown_guide_id", str(note.id))
+        self._reload_all()
+        self.openNote(note.id)
+
     @Slot(str, str, str)
     def quickCapture(self, title: str, body: str, tags: str) -> None:  # noqa: N802
         self._clear_filters()
@@ -1093,7 +1134,8 @@ class AppController(QObject):
             {"kind": "command", "title": self.strings.format("cmd_export"), "subtitle": "", "icon": "download", "action": "export", "noteId": 0, "shortcut": ""},
             {"kind": "command", "title": self.strings.format("cmd_history"), "subtitle": "", "icon": "history", "action": "history", "noteId": 0, "shortcut": ""},
             {"kind": "command", "title": self.strings.format("cmd_settings"), "subtitle": "", "icon": "settings", "action": "settings", "noteId": 0, "shortcut": "Ctrl+,"},
-            {"kind": "command", "title": self.strings.format("cmd_markdown"), "subtitle": "", "icon": "scan-text", "action": "markdown", "noteId": 0, "shortcut": ""},
+            {"kind": "command", "title": self.strings.format("cmd_markdown"), "subtitle": "", "icon": "scan-text", "action": "markdown", "noteId": 0, "shortcut": "Ctrl+Shift+M"},
+            {"kind": "command", "title": self.strings.format("cmd_md_guide"), "subtitle": "", "icon": "notebook-pen", "action": "md_guide", "noteId": 0, "shortcut": "Ctrl+Shift+G"},
             {"kind": "command", "title": self.strings.format("cmd_shortcuts"), "subtitle": "", "icon": "keyboard", "action": "shortcuts", "noteId": 0, "shortcut": ""},
             {"kind": "command", "title": self.strings.format("cmd_about"), "subtitle": "", "icon": "info", "action": "about", "noteId": 0, "shortcut": ""},
         ]
@@ -1167,6 +1209,8 @@ class AppController(QObject):
             self.openSettingsDialog.emit()
         elif action == "markdown":
             self.openMarkdownHelpDialog.emit()
+        elif action == "md_guide":
+            self.createMarkdownGuide()
         elif action == "shortcuts":
             self.openShortcutsDialog.emit()
         elif action == "about":

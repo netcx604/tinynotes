@@ -76,7 +76,10 @@ More captures: `screenshots/palette.png`, `settings.png`, `capture.png`,
 - **Atlas:** free spatial arrangement
 
 ### Focus and editing
-- Markdown with live highlighting, preview and checklists
+- Markdown with live highlighting, preview, tables, footnotes, definitions,
+  strikethrough and checklists
+- right-click menu with cut/copy/paste and an **Insert Markdown** submenu for
+  links, wiki links, checklists, lists, tables, code and headings
 - click ☐/☑ to toggle an item; Enter continues lists
 - find in text (`Ctrl+Shift+F`) with match counter
 - autosave, word/character count, reading time
@@ -89,6 +92,7 @@ More captures: `screenshots/palette.png`, `settings.png`, `capture.png`,
 - quick capture (`Ctrl+Shift+N`)
 - search, archive, trash and menu in the floating command bar
 - German and English, light/dark/system, five accents, font size 12–22 px
+- editable Markdown guide note with full syntax and shortcut reference
 - local SQLite database with FTS5, no cloud, no telemetry
 - portable Windows 11 / Linux builds with an encrypted USB vault
 
@@ -118,7 +122,7 @@ Creates a launcher, an icon and the `tinynotes` command in `~/.local/bin`.
 
 ## Windows 11
 
-Download `TinyNotes-4.2.0-Windows-x64-Setup.exe` from the
+Download `TinyNotes-4.3.0-Windows-x64-Setup.exe` from the
 [latest release](https://github.com/netcx604/tinynotes/releases) and run it.
 The installer creates a Start menu entry, an optional desktop shortcut and
 installs TinyNotes under `Program Files`.
@@ -134,9 +138,9 @@ does not delete it.
 
 Portable builds are attached to the [latest release](https://github.com/netcx604/tinynotes/releases):
 
-- `TinyNotes-4.2.0-Windows-x64.zip`
-- `TinyNotes-4.2.0-Linux-x86_64.tar.gz`
-- `TinyNotes-4.2.0-Windows-x64-Setup.exe` (installer, not portable)
+- `TinyNotes-4.3.0-Windows-x64.zip`
+- `TinyNotes-4.3.0-Linux-x86_64.tar.gz`
+- `TinyNotes-4.3.0-Windows-x64-Setup.exe` (installer, not portable)
 
 Extract the archive directly onto a USB stick and start the app:
 
@@ -206,9 +210,22 @@ The vault uses:
 | `Ctrl+1 … 4` | Atlas / Board / Calendar / Web |
 | `Ctrl+S` | save now |
 | `F11` | zen mode |
+| `F1` | keyboard shortcuts |
+| `Ctrl+Shift+M` | Markdown help |
+| `Ctrl+Shift+G` | open the Markdown guide note |
+| `Ctrl+Shift+H` | history |
+| `Ctrl+Shift+E` | export note |
+| `Ctrl+Shift+D` | duplicate note |
+| `Ctrl+B` / `Ctrl+I` | bold / italic |
+| `Ctrl+Shift+X` | strikethrough |
+| `Ctrl+Shift+C` / `Ctrl+Shift+K` | inline code / code block |
+| `Ctrl+Shift+L` / `Ctrl+Shift+U` | wiki link / web link |
+| `Ctrl+Shift+7/8/9` | numbered list / bullet list / checklist |
+| `Ctrl+Alt+1/2/3` | heading 1 / 2 / 3 |
+| `Ctrl+Shift+T/Q/R` | table / quote / divider |
 | `Arrow keys` | select the next card in that direction |
-| `Enter` | open the selected card |
-| `Esc` | close overlay or focus sheet |
+| `Enter` | open the selected card; in a list continue it |
+| `Esc` | close overlay, menu or focus sheet |
 | `Ctrl+,` | settings |
 | `Ctrl+Q` | quit |
 
@@ -218,6 +235,7 @@ The vault uses:
 tinynotes/
 ├── database.py        SQLite, FTS5, tags, links, history, canvas positions
 ├── markdown.py        Markdown spans, wiki links, HTML preview
+├── markdown_guide.py  built-in editable Markdown reference note
 ├── controller.py      AppController: slots/properties/models for QML
 ├── listmodels.py      note, filter and dictionary models
 ├── graph.py           radial layout for the web
@@ -248,13 +266,14 @@ tinynotes/
 ./check.sh     # or: make check
 ```
 
-1. **66 unit tests**: database (including canvas positions), Markdown,
-   settings, migration, v1→v3 upgrade, controller, vault encryption, QML
-   contract.
+1. **70 unit tests**: database (including canvas positions), Markdown
+   (including tables, footnotes and strikethrough), settings, migration,
+   v1→v3 upgrade, controller, Markdown guide, vault encryption, QML contract.
 2. **qmllint** over the complete QML interface.
-3. **Headless UI smoke test** (`tools/ui_check.py`, 33 checks): palette,
+3. **Headless UI smoke test** (`tools/ui_check.py`, 42 checks): palette,
    capture, settings, lens switching, focus sheet, zen, search, due picker,
-   Markdown help, checklists and QML runtime errors.
+   Markdown help, checklists, formatting shortcuts, right-click menu,
+   keyboard shortcuts, the Markdown guide and QML runtime errors.
 
 Extra tools:
 

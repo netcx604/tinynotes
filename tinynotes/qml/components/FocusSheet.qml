@@ -97,6 +97,174 @@ Item {
         bodyArea.forceActiveFocus()
     }
 
+    function _selectionRange() {
+        var start = bodyArea.selectionStart
+        var end = bodyArea.selectionEnd
+        return start <= end ? [start, end] : [end, start]
+    }
+
+    function _word(german, english) {
+        return Strings.language === "de" ? german : english
+    }
+
+    function _replaceRange(start, end, replacement, selectFrom, selectTo) {
+        if (end > start)
+            bodyArea.remove(start, end)
+        bodyArea.insert(start, replacement)
+        if (selectFrom !== undefined && selectTo !== undefined)
+            bodyArea.select(selectFrom, selectTo)
+        else
+            bodyArea.cursorPosition = Math.min(bodyArea.text.length, start + replacement.length)
+        bodyArea.forceActiveFocus()
+    }
+
+    function _wrap(prefix, suffix, placeholder) {
+        var range = _selectionRange()
+        var selected = bodyArea.text.substring(range[0], range[1])
+        var text = selected.length > 0 ? selected : placeholder
+        _replaceRange(range[0], range[1], prefix + text + suffix)
+        if (selected.length === 0)
+            bodyArea.select(range[0] + prefix.length, range[0] + prefix.length + text.length)
+    }
+
+    function _lineBlock() {
+        var range = _selectionRange()
+        var text = bodyArea.text
+        var start = text.lastIndexOf("\n", Math.max(0, range[0] - 1)) + 1
+        var end = text.indexOf("\n", range[1])
+        if (end < 0)
+            end = text.length
+        return [start, end]
+    }
+
+    function _cleanListLine(line) {
+        var indent = line.match(/^\s*/)[0]
+        var body = line.substring(indent.length)
+        body = body.replace(/^(?:[-*+]\s+|☐\s*|☑\s*|\d+[.)]\s+|#{1,6}\s+|>\s*)/, "")
+        return [indent, body]
+    }
+
+    function _prefixBlock(prefix, numbered) {
+        var block = _lineBlock()
+        var lines = bodyArea.text.substring(block[0], block[1]).split("\n")
+        var changed = []
+        var counter = 1
+        for (var i = 0; i < lines.length; i++) {
+            if (lines.length > 1 && lines[i].trim() === "") {
+                changed.push("")
+                continue
+            }
+            var parts = _cleanListLine(lines[i])
+            changed.push(parts[0] + (numbered ? (counter++) + ". " : prefix) + parts[1])
+        }
+        var replacement = changed.join("\n")
+        _replaceRange(block[0], block[1], replacement)
+        if (lines.length === 1)
+            bodyArea.cursorPosition = block[0] + replacement.length
+        else
+            bodyArea.select(block[0], block[0] + replacement.length)
+    }
+
+    function _insertLink() {
+        var range = _selectionRange()
+        var selected = bodyArea.text.substring(range[0], range[1])
+        var label = selected.length > 0 ? selected : _word("Linktext", "link text")
+        var url = "https://"
+        var insertion = "[" + label + "](" + url + ")"
+        _replaceRange(range[0], range[1], insertion)
+        var urlStart = range[0] + label.length + 3
+        bodyArea.select(urlStart, urlStart + url.length)
+    }
+
+    function _insertWiki() {
+        var range = _selectionRange()
+        var selected = bodyArea.text.substring(range[0], range[1])
+        var title = selected.length > 0 ? selected : _word("Notiztitel", "note title")
+        _replaceRange(range[0], range[1], "[[" + title + "]]")
+        if (selected.length === 0)
+            bodyArea.select(range[0] + 2, range[0] + 2 + title.length)
+    }
+
+    function _insertCodeBlock() {
+        var range = _selectionRange()
+        var selected = bodyArea.text.substring(range[0], range[1])
+        if (selected.length > 0) {
+            _replaceRange(range[0], range[1], "```\n" + selected + "\n```")
+            return
+        }
+        _replaceRange(range[0], range[1], "```\n\n```")
+        bodyArea.cursorPosition = range[0] + 4
+    }
+
+    function _insertTable() {
+        var text = bodyArea.text
+        var position = bodyArea.cursorPosition
+        var lead = position > 0 && text.charAt(position - 1) !== "\n" ? "\n\n" : ""
+        var first = _word("Spalte 1", "Column 1")
+        var second = _word("Spalte 2", "Column 2")
+        var table = lead + "| " + first + " | " + second + " |\n| --- | --- |\n|  |  |\n"
+        _replaceRange(position, position, table)
+        bodyArea.cursorPosition = position + lead.length + 2
+        bodyArea.select(bodyArea.cursorPosition, bodyArea.cursorPosition + first.length)
+    }
+
+    function insertMarkdown(kind) {
+        if (!App.editable)
+            return
+        bodyArea.forceActiveFocus()
+        if (kind === "bold")
+            _wrap("**", "**", _word("fett", "bold"))
+        else if (kind === "italic")
+            _wrap("*", "*", _word("kursiv", "italic"))
+        else if (kind === "strike")
+            _wrap("~~", "~~", _word("durchgestrichen", "strikethrough"))
+        else if (kind === "code")
+            _wrap("`", "`", _word("Code", "code"))
+        else if (kind === "link")
+            _insertLink()
+        else if (kind === "wiki")
+            _insertWiki()
+        else if (kind === "checklist")
+            _prefixBlock("☐ ", false)
+        else if (kind === "bullet")
+            _prefixBlock("- ", false)
+        else if (kind === "numbered")
+            _prefixBlock("", true)
+        else if (kind === "quote")
+            _prefixBlock("> ", false)
+        else if (kind === "heading1")
+            _prefixBlock("# ", false)
+        else if (kind === "heading2")
+            _prefixBlock("## ", false)
+        else if (kind === "heading3")
+            _prefixBlock("### ", false)
+        else if (kind === "codeblock")
+            _insertCodeBlock()
+        else if (kind === "table")
+            _insertTable()
+        else if (kind === "divider") {
+            var position = bodyArea.cursorPosition
+            var lead = position > 0 ? "\n" : ""
+            _replaceRange(position, position, lead + "---\n")
+        }
+    }
+
+    function openEditorMenu(point) {
+        var position = bodyArea.positionAt(point.x, point.y)
+        var start = Math.min(bodyArea.selectionStart, bodyArea.selectionEnd)
+        var end = Math.max(bodyArea.selectionStart, bodyArea.selectionEnd)
+        if (position >= 0 && (position < start || position > end))
+            bodyArea.cursorPosition = position
+        bodyArea.forceActiveFocus()
+        var target = Overlay.overlay
+        var mapped = bodyArea.mapToItem(target ? target : focus, point.x, point.y)
+        var areaWidth = target ? target.width : focus.width
+        var areaHeight = target ? target.height : focus.height
+        editorMenu.x = Math.max(8, Math.min(areaWidth - 250, mapped.x))
+        editorMenu.y = Math.max(8, Math.min(areaHeight - 430, mapped.y))
+        editorMenu.open()
+    }
+
     function refreshFind() {
         findMatches = []
         var query = findField.text
@@ -686,6 +854,13 @@ Item {
                                         bodyArea.cursorPosition = Math.min(bodyArea.text.length, box + 2)
                                     }
                                 }
+
+                                TapHandler {
+                                    acceptedButtons: Qt.RightButton
+                                    onTapped: function(point, button) {
+                                        focus.openEditorMenu(point.position)
+                                    }
+                                }
                             }
                         }
 
@@ -796,4 +971,127 @@ Item {
             onTriggered: App.trashCurrent()
         }
     }
+
+    TNMenu {
+        id: editorMenu
+        objectName: "editorMenu"
+
+        MenuItem {
+            text: Strings.text.cut
+            enabled: App.editable && bodyArea.selectedText.length > 0
+            onTriggered: bodyArea.cut()
+        }
+        MenuItem {
+            text: Strings.text.copy
+            icon.name: "copy"
+            enabled: bodyArea.selectedText.length > 0
+            onTriggered: bodyArea.copy()
+        }
+        MenuItem {
+            text: Strings.text.paste
+            enabled: App.editable
+            onTriggered: bodyArea.paste()
+        }
+        MenuItem {
+            text: Strings.text.select_all
+            onTriggered: bodyArea.selectAll()
+        }
+        MenuSeparator {}
+        TNMenu {
+            title: Strings.text.insert_markdown
+            objectName: "editorMarkdownMenu"
+
+            MenuItem {
+                text: Strings.text.md_link
+                icon.name: "link-2"
+                onTriggered: focus.insertMarkdown("link")
+            }
+            MenuItem {
+                text: Strings.text.md_wiki
+                icon.name: "file-text"
+                onTriggered: focus.insertMarkdown("wiki")
+            }
+            MenuItem {
+                text: Strings.text.md_checklist
+                icon.name: "check"
+                onTriggered: focus.insertMarkdown("checklist")
+            }
+            MenuItem {
+                text: Strings.text.md_bullet
+                icon.name: "list-filter"
+                onTriggered: focus.insertMarkdown("bullet")
+            }
+            MenuItem {
+                text: Strings.text.md_numbered
+                icon.name: "list-filter"
+                onTriggered: focus.insertMarkdown("numbered")
+            }
+            MenuItem {
+                text: Strings.text.md_quote
+                icon.name: "corner-down-left"
+                onTriggered: focus.insertMarkdown("quote")
+            }
+            MenuSeparator {}
+            MenuItem {
+                text: Strings.text.md_heading1
+                icon.name: "type"
+                onTriggered: focus.insertMarkdown("heading1")
+            }
+            MenuItem {
+                text: Strings.text.md_heading2
+                icon.name: "type"
+                onTriggered: focus.insertMarkdown("heading2")
+            }
+            MenuItem {
+                text: Strings.text.md_heading3
+                icon.name: "type"
+                onTriggered: focus.insertMarkdown("heading3")
+            }
+            MenuSeparator {}
+            MenuItem {
+                text: Strings.text.md_inline_code
+                icon.name: "scan-text"
+                onTriggered: focus.insertMarkdown("code")
+            }
+            MenuItem {
+                text: Strings.text.md_code_block
+                icon.name: "scan-text"
+                onTriggered: focus.insertMarkdown("codeblock")
+            }
+            MenuItem {
+                text: Strings.text.md_table
+                icon.name: "columns-3"
+                onTriggered: focus.insertMarkdown("table")
+            }
+            MenuItem {
+                text: Strings.text.md_divider
+                icon.name: "hash"
+                onTriggered: focus.insertMarkdown("divider")
+            }
+        }
+        MenuSeparator {}
+        MenuItem {
+            text: Strings.text.open_as_note
+            icon.name: "notebook-pen"
+            enabled: App.editable
+            onTriggered: App.createMarkdownGuide()
+        }
+    }
+
+    Shortcut { sequence: "Ctrl+B"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("bold") }
+    Shortcut { sequence: "Ctrl+I"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("italic") }
+    Shortcut { sequence: "Ctrl+Shift+X"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("strike") }
+    Shortcut { sequence: "Ctrl+Shift+C"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("code") }
+    Shortcut { sequence: "Ctrl+Shift+K"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("codeblock") }
+    Shortcut { sequence: "Ctrl+Shift+L"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("wiki") }
+    Shortcut { sequence: "Ctrl+Shift+U"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("link") }
+    Shortcut { sequence: "Ctrl+Shift+7"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("numbered") }
+    Shortcut { sequence: "Ctrl+Shift+8"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("bullet") }
+    Shortcut { sequence: "Ctrl+Shift+9"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("checklist") }
+    Shortcut { sequence: "Ctrl+Alt+1"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("heading1") }
+    Shortcut { sequence: "Ctrl+Alt+2"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("heading2") }
+    Shortcut { sequence: "Ctrl+Alt+3"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("heading3") }
+    Shortcut { sequence: "Ctrl+Shift+T"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("table") }
+    Shortcut { sequence: "Ctrl+Shift+Q"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("quote") }
+    Shortcut { sequence: "Ctrl+Shift+R"; enabled: focus.visible && bodyArea.activeFocus && App.editable; onActivated: focus.insertMarkdown("divider") }
 }

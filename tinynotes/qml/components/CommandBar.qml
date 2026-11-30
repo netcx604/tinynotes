@@ -239,6 +239,11 @@ Item {
             onTriggered: App.openMarkdownHelpDialog()
         }
         MenuItem {
+            text: Strings.text.cmd_md_guide
+            icon.name: "notebook-pen"
+            onTriggered: App.createMarkdownGuide()
+        }
+        MenuItem {
             text: Strings.text.keyboard_shortcuts
             icon.name: "keyboard"
             onTriggered: App.openShortcutsDialog()

@@ -20,7 +20,7 @@ python3 -m venv .venv
 
 This runs:
 
-- 66 unit tests
+- 70 unit tests
 - `qmllint` over the QML interface
 - the headless UI smoke test (`tools/ui_check.py`)
 

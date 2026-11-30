@@ -71,6 +71,16 @@ class ControllerTest(unittest.TestCase):
         self.assertEqual(self.controller.currentMeta["title"], "Idee")
         self.assertEqual(self.db.get_note(self.controller.currentNoteId).tags, ("a", "b"))
 
+    def test_markdown_guide_note_is_created_once(self) -> None:
+        self.controller.createMarkdownGuide()
+        title = self.controller.currentMeta["title"]
+        self.assertEqual(title, "Markdown-Handbuch")
+        self.assertIn("Rechtsklick", self.controller.currentNote["body"])
+        count = self.db.count()
+        self.controller.createMarkdownGuide()
+        self.assertEqual(self.db.count(), count)
+        self.assertEqual(self.controller.currentNoteId, self.db.get_by_title(title).id)
+
     def test_search_and_modes(self) -> None:
         self.controller.quickCapture("Suchbar", "Einzigartiger Inhalt", "")
         self.controller.setSearch("einzigartiger")

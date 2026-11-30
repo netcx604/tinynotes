@@ -10,8 +10,8 @@ Popup {
     anchors.centerIn: parent
     modal: true
     padding: 0
-    width: 660
-    height: Math.min(580, (parent ? parent.height : 580) - 60)
+    width: Math.min(760, (parent ? parent.width : 760) - 60)
+    height: Math.min(720, (parent ? parent.height : 720) - 60)
     closePolicy: Popup.CloseOnEscape
 
     background: Rectangle {
@@ -87,6 +87,45 @@ Popup {
                 font.family: Theme.monoFamily
                 font.pixelSize: Theme.fontSmall
                 textFormat: TextEdit.PlainText
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: 22
+            Layout.rightMargin: 22
+            Layout.bottomMargin: 16
+            spacing: 8
+
+            TNButton {
+                text: Strings.text.open_as_note
+                icon: "notebook-pen"
+                kind: "secondary"
+                compact: true
+                onClicked: {
+                    sheet.close()
+                    App.createMarkdownGuide()
+                }
+            }
+
+            TNButton {
+                text: Strings.text.keyboard_shortcuts
+                icon: "keyboard"
+                kind: "ghost"
+                compact: true
+                onClicked: {
+                    sheet.close()
+                    App.openShortcutsDialog()
+                }
+            }
+
+            Item { Layout.fillWidth: true }
+
+            TNButton {
+                text: Strings.text.close
+                kind: "secondary"
+                compact: true
+                onClicked: sheet.close()
             }
         }
     }

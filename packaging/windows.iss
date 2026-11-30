@@ -1,9 +1,9 @@
 ; Inno Setup script for the Windows 11 version of TinyNotes.
 ; Build from the repository root:
-;   ISCC.exe /DMyAppVersion=4.2.0 packaging\windows.iss
+;   ISCC.exe /DMyAppVersion=4.3.0 packaging\windows.iss
 
 #ifndef MyAppVersion
-#define MyAppVersion "4.2.0"
+#define MyAppVersion "4.3.0"
 #endif
 
 [Setup]

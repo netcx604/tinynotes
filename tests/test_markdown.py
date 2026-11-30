@@ -57,6 +57,14 @@ class MarkdownTest(unittest.TestCase):
         self.assertIn("<code>[[Code]]</code>", rendered)
         self.assertNotIn("note:Code", rendered)
 
+    def test_render_html_extras(self) -> None:
+        rendered = markdown.render_html(
+            "~~weg~~\n\nBegriff\n: Definition\n\nText[^1]\n\n[^1]: Fußnote"
+        )
+        self.assertIn("<del>weg</del>", rendered)
+        self.assertIn("<dl>", rendered)
+        self.assertIn("footnote", rendered)
+
     def test_word_count(self) -> None:
         self.assertEqual(markdown.count_words("  eins  zwei\n drei "), 3)
         self.assertEqual(markdown.count_words(""), 0)

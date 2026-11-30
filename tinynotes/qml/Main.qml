@@ -104,6 +104,12 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+4"; onActivated: App.setView("graph") }
     Shortcut { sequence: "Ctrl+,"; onActivated: settingsSheet.open() }
     Shortcut { sequence: "Ctrl+Q"; onActivated: root.close() }
+    Shortcut { sequence: "F1"; onActivated: shortcutsSheet.open() }
+    Shortcut { sequence: "Ctrl+Shift+M"; onActivated: markdownHelp.open() }
+    Shortcut { sequence: "Ctrl+Shift+G"; onActivated: App.createMarkdownGuide() }
+    Shortcut { sequence: "Ctrl+Shift+H"; onActivated: App.showHistory() }
+    Shortcut { sequence: "Ctrl+Shift+E"; onActivated: App.exportCurrent() }
+    Shortcut { sequence: "Ctrl+Shift+D"; onActivated: App.duplicateCurrent() }
 
     Component.onCompleted: {
         Bus.DialogBus.confirmations = App.prefs.confirmations

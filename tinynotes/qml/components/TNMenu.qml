@@ -25,23 +25,40 @@ Menu {
         implicitHeight: 34
         implicitWidth: 208
 
-        contentItem: Row {
-            spacing: 9
-            leftPadding: 4
+        contentItem: Item {
+            implicitWidth: 208
+            implicitHeight: 34
 
-            Icon {
-                visible: item.icon.name !== ""
-                name: item.icon.name
-                size: 15
-                color: item.enabled ? Theme.c.muted : Theme.c.faint
+            Row {
+                anchors.left: parent.left
+                anchors.leftMargin: 4
                 anchors.verticalCenter: parent.verticalCenter
+                spacing: 9
+
+                Icon {
+                    visible: item.icon.name !== ""
+                    name: item.icon.name
+                    size: 15
+                    color: item.enabled ? Theme.c.muted : Theme.c.faint
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+
+                Text {
+                    text: item.text
+                    color: item.enabled ? Theme.c.text : Theme.c.faint
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSmall
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
 
-            Text {
-                text: item.text
-                color: item.enabled ? Theme.c.text : Theme.c.faint
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSmall
+            Icon {
+                visible: item.subMenu !== null && item.subMenu !== undefined
+                name: "chevron-right"
+                size: 12
+                color: item.enabled ? Theme.c.muted : Theme.c.faint
+                anchors.right: parent.right
+                anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
             }
         }

@@ -135,14 +135,20 @@ jobs:
         with:
           files: artifacts/*
           body: |
-            ## TinyNotes 4.1 — portable and encrypted
+            ## TinyNotes 4.3 — portable, encrypted and Markdown-friendly
 
             Portable builds for Windows 11 and Linux. Extract the archive to a
             USB stick, run `TinyNotes\TinyNotes.exe` (Windows) or
             `./TinyNotes` (Linux), and choose a vault password on first launch.
 
+            This release adds a right-click Markdown menu (links, wiki links,
+            checklists, lists, quotes, headings, code, tables and dividers),
+            expanded formatting shortcuts, an editable Markdown guide note
+            (**Ctrl+Shift+G**) and preview support for footnotes, definitions
+            and strikethrough.
+
             Windows 11 also has a regular installer:
-            `TinyNotes-4.2.0-Windows-x64-Setup.exe`. It installs under
+            `TinyNotes-4.3.0-Windows-x64-Setup.exe`. It installs under
             Program Files and keeps the encrypted vault in
             `%LOCALAPPDATA%\TinyNotes`.
 

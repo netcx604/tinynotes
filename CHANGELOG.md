@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.3.0 — 2026-11-30
+
+A richer Markdown editor:
+
+- right-click context menu in the editor with cut/copy/paste and a nested
+  **Insert Markdown** submenu
+- insert links, wiki links, checklists, lists, quotes, headings, code, tables
+  and dividers at the cursor or around the selection
+- formatting shortcuts: bold, italic, strike, inline code, code block, links,
+  lists, headings, tables, quotes and dividers
+- global shortcuts for F1 shortcuts, Markdown help, the Markdown guide note,
+  history, export and duplicate
+- editable **Markdown guide** note with syntax, right-click menu and shortcut
+  reference; available from the help sheet, command palette and menu
+- expanded Markdown help sheet with scrollable cheat sheet and guide button
+- preview support for footnotes, definition lists and strikethrough
+- 4 new tests (70 total), 9 new UI checks (42 total)
+
 ## 4.2.0 — 2026-11-30
 
 Windows 11 installer and installed-mode data handling:

@@ -8,8 +8,11 @@ from __future__ import annotations
 
 import html as html_module
 import re
+import xml.etree.ElementTree as etree
 
 import markdown as markdown_lib
+from markdown.extensions import Extension
+from markdown.inlinepatterns import InlineProcessor
 
 HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 QUOTE = re.compile(r"^>\s?")
@@ -185,6 +188,20 @@ def preview(text: str, limit: int = 150) -> str:
     return result
 
 
+class _StrikeProcessor(InlineProcessor):
+    def handleMatch(self, match, data):  # noqa: ANN001, ANN201 - markdown API
+        element = etree.Element("del")
+        element.text = match.group(1)
+        return element, match.start(0), match.end(0)
+
+
+class _ExtraMarkdown(Extension):
+    """Small extensions that Python-Markdown does not enable by default."""
+
+    def extendMarkdown(self, md):  # noqa: N802 - markdown API
+        md.inlinePatterns.register(_StrikeProcessor(r"~~(.+?)~~"), "strike", 175)
+
+
 def render_html(body: str) -> str:
     """Markdown → HTML for the QML preview. Wiki links become note: links."""
     def wiki(match: re.Match[str]) -> str:
@@ -199,7 +216,16 @@ def render_html(body: str) -> str:
     text = "".join(parts)
     rendered = markdown_lib.markdown(
         text,
-        extensions=["fenced_code", "tables", "sane_lists", "nl2br"],
+        extensions=[
+            "fenced_code",
+            "tables",
+            "sane_lists",
+            "nl2br",
+            "footnotes",
+            "def_list",
+            "abbr",
+            _ExtraMarkdown(),
+        ],
         output_format="html5",
     )
     return rendered
