@@ -20,7 +20,7 @@ python3 -m venv .venv
 
 This runs:
 
-- 63 unit tests
+- 66 unit tests
 - `qmllint` over the QML interface
 - the headless UI smoke test (`tools/ui_check.py`)
 
@@ -50,7 +50,9 @@ interactions, add a test that runs without a real display
 The resulting `dist/TinyNotes/` folder is the portable bundle. Tagged releases
 are built for Linux and Windows by `.github/workflows/release.yml`. Portable
 builds always use the encrypted vault and never store a plaintext database
-next to the executable.
+next to the executable. The Windows job also compiles the installer from
+`packaging/windows.iss`; that build keeps its vault in
+`%LOCALAPPDATA%\TinyNotes`.
 
 ## Commits
 

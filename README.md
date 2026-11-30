@@ -116,12 +116,27 @@ tinynotes
 
 Creates a launcher, an icon and the `tinynotes` command in `~/.local/bin`.
 
+## Windows 11
+
+Download `TinyNotes-4.2.0-Windows-x64-Setup.exe` from the
+[latest release](https://github.com/netcx604/tinynotes/releases) and run it.
+The installer creates a Start menu entry, an optional desktop shortcut and
+installs TinyNotes under `Program Files`.
+
+The Windows build is unsigned, so SmartScreen may show a warning: choose
+**More info → Run anyway**.
+
+On first launch, TinyNotes asks for a vault password. An installed copy keeps
+its encrypted vault in `%LOCALAPPDATA%\TinyNotes\vault.tnv`; uninstalling
+does not delete it.
+
 ## Portable USB builds (Windows 11 / Linux)
 
 Portable builds are attached to the [latest release](https://github.com/netcx604/tinynotes/releases):
 
-- `TinyNotes-4.1.0-Windows-x64.zip`
-- `TinyNotes-4.1.0-Linux-x86_64.tar.gz`
+- `TinyNotes-4.2.0-Windows-x64.zip`
+- `TinyNotes-4.2.0-Linux-x86_64.tar.gz`
+- `TinyNotes-4.2.0-Windows-x64-Setup.exe` (installer, not portable)
 
 Extract the archive directly onto a USB stick and start the app:
 
@@ -148,21 +163,23 @@ on exit. The stick itself never receives the plaintext database.
 
 | File | Contents |
 |---|---|
-| `data/vault.tnv` | encrypted portable vault (AES-256-GCM) |
-| `data/tinynotes.db` | unencrypted database for source/installed builds |
+| `data/vault.tnv` | encrypted vault (AES-256-GCM) |
+| `data/tinynotes.db` | unencrypted database for source builds |
 | `data/settings.json` | theme, accent, language, window, last note |
-| `~/.local/share/tinynotes/` | fallback if the program directory is not writable |
+| `%LOCALAPPDATA%\TinyNotes\` | data folder of the Windows installer build |
+| `~/.local/share/tinynotes/` | fallback for source builds |
 
-On first start, old TinyNotes data is imported once from the portable data
-folder (`notes/*.txt`, `groups.json`, `notes.json`). Source and installed
-builds additionally look at the Godot/portable folders and the SQLite database
-of the intermediate Tkinter version in the home directory. A marker is written
-afterwards. Backup: close TinyNotes and copy `data/`.
+On first start, packaged builds import old TinyNotes data from their own data
+folder (`notes/*.txt`, `groups.json`, `notes.json`). Source builds additionally
+look at the Godot/portable folders and the SQLite database of the intermediate
+Tkinter version in the home directory. A marker is written afterwards. Backup:
+close TinyNotes and copy `data/`.
 
 ### Encryption
 
-Portable builds always require a vault. Source and installed builds keep using
-`data/tinynotes.db` unless you opt in with `TINYNOTES_VAULT=1`.
+Packaged builds (the Windows installer and the portable Windows/Linux builds)
+always require a vault. Source builds keep using `data/tinynotes.db` unless you
+opt in with `TINYNOTES_VAULT=1`.
 
 The vault uses:
 
@@ -227,7 +244,7 @@ tinynotes/
 ./check.sh     # or: make check
 ```
 
-1. **63 unit tests**: database (including canvas positions), Markdown,
+1. **66 unit tests**: database (including canvas positions), Markdown,
    settings, migration, v1→v3 upgrade, controller, vault encryption, QML
    contract.
 2. **qmllint** over the complete QML interface.
@@ -256,8 +273,8 @@ Extra tools:
 
 ## Limits and roadmap
 
-- Desktop (Wayland/X11, Windows 11 portable build). An Android app is not
-  built yet; the SQLite core is prepared for it.
+- Desktop (Wayland/X11, Windows 11 installer and portable build). An Android
+  app is not built yet; the SQLite core is prepared for it.
 - No cloud sync, no accounts, no telemetry.
 - No images/attachments and no tag management UI.
 - No password-change screen or automatic lock yet; create a new vault if you

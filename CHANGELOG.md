@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.2.0 — 2026-11-30
+
+Windows 11 installer and installed-mode data handling:
+
+- regular Windows 11 x64 installer (Inno Setup), alongside the portable ZIP
+- installed builds keep data in `%LOCALAPPDATA%\TinyNotes`
+- portable builds keep data next to the executable on the USB stick
+- packaged Windows and Linux builds both use the encrypted vault
+- release workflow smoke-tests the portable and installed Windows modes
+- 3 new path tests (66 total)
+
 ## 4.1.0 — 2026-11-30
 
 Portable, encrypted releases:

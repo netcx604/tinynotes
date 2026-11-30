@@ -44,6 +44,23 @@ jobs:
       - name: Build portable bundle
         run: python -m PyInstaller packaging/tinynotes.spec --distpath dist --workpath build/pyinstaller --noconfirm
 
+      - name: Build Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup --no-progress -y
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) { throw "Inno Setup compiler not found" }
+          $version = python -c "import tinynotes; print(tinynotes.__version__)"
+          & $iscc "/DMyAppVersion=$version" "packaging\windows.iss"
+
       - name: Smoke test (Linux)
         if: runner.os == 'Linux'
         run: |
@@ -67,9 +84,20 @@ jobs:
           $process = Start-Process -FilePath ".\dist\TinyNotes\TinyNotes.exe" -PassThru
           Start-Sleep -Seconds 8
           if ($process.HasExited) {
-            throw "TinyNotes exited during the GUI smoke test (code $($process.ExitCode))"
+            throw "TinyNotes exited during the portable GUI smoke test (code $($process.ExitCode))"
           }
           Stop-Process -Id $process.Id
+
+          Copy-Item "packaging\installed.flag" "dist\TinyNotes\installed.flag"
+          Remove-Item Env:TINYNOTES_DATA -ErrorAction SilentlyContinue
+          $process = Start-Process -FilePath ".\dist\TinyNotes\TinyNotes.exe" -PassThru
+          Start-Sleep -Seconds 8
+          if ($process.HasExited) {
+            throw "TinyNotes exited during the installed GUI smoke test (code $($process.ExitCode))"
+          }
+          Stop-Process -Id $process.Id
+          Remove-Item "dist\TinyNotes\installed.flag"
+
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
@@ -112,6 +140,11 @@ jobs:
             Portable builds for Windows 11 and Linux. Extract the archive to a
             USB stick, run `TinyNotes\TinyNotes.exe` (Windows) or
             `./TinyNotes` (Linux), and choose a vault password on first launch.
+
+            Windows 11 also has a regular installer:
+            `TinyNotes-4.2.0-Windows-x64-Setup.exe`. It installs under
+            Program Files and keeps the encrypted vault in
+            `%LOCALAPPDATA%\TinyNotes`.
 
             Notes are stored on the stick only as an AES-256-GCM encrypted
             `data/vault.tnv`. The SQLite working database exists only in the

@@ -117,12 +117,27 @@ tinynotes
 
 Legt Starter, Icon und den Befehl `tinynotes` in `~/.local/bin` an.
 
+## Windows 11
+
+`TinyNotes-4.2.0-Windows-x64-Setup.exe` vom
+[aktuellen Release](https://github.com/netcx604/tinynotes/releases) laden und
+ausführen. Der Installer legt einen Startmenü-Eintrag, optional eine
+Desktop-Verknüpfung und installiert TinyNotes unter `Program Files`.
+
+Die Windows-Datei ist nicht signiert; SmartScreen kann warnen:
+**Weitere Informationen → Trotzdem ausführen**.
+
+Beim ersten Start fragt TinyNotes nach einem Tresor-Passwort. Die installierte
+Version legt den verschlüsselten Tresor unter
+`%LOCALAPPDATA%\TinyNotes\vault.tnv` ab; Deinstallieren löscht ihn nicht.
+
 ## Portable USB-Builds (Windows 11 / Linux)
 
 Die portablen Builds hängen am [aktuellen Release](https://github.com/netcx604/tinynotes/releases):
 
-- `TinyNotes-4.1.0-Windows-x64.zip`
-- `TinyNotes-4.1.0-Linux-x86_64.tar.gz`
+- `TinyNotes-4.2.0-Windows-x64.zip`
+- `TinyNotes-4.2.0-Linux-x86_64.tar.gz`
+- `TinyNotes-4.2.0-Windows-x64-Setup.exe` (Installer, nicht portabel)
 
 Archiv direkt auf einen USB-Stick entpacken und starten:
 
@@ -150,23 +165,23 @@ und beim Beenden gelöscht. Auf dem Stick selbst landet keine Klartext-Datenbank
 
 | Datei | Inhalt |
 |---|---|
-| `data/vault.tnv` | verschlüsselter portabler Tresor (AES-256-GCM) |
-| `data/tinynotes.db` | unverschlüsselte Datenbank für Quell-/Installationsbetrieb |
+| `data/vault.tnv` | verschlüsselter Tresor (AES-256-GCM) |
+| `data/tinynotes.db` | unverschlüsselte Datenbank für Quell-Builds |
 | `data/settings.json` | Theme, Akzent, Sprache, Fenster, letzte Notiz |
-| `~/.local/share/tinynotes/` | Fallback, wenn das Programmverzeichnis nicht schreibbar ist |
+| `%LOCALAPPDATA%\TinyNotes\` | Datenordner der Windows-Installer-Version |
+| `~/.local/share/tinynotes/` | Fallback für Quell-Builds |
 
-Beim ersten Start werden alte TinyNotes-Daten einmalig aus dem portablen
-Datenordner importiert (`notes/*.txt`, `groups.json`, `notes.json`).
-Quell- und Installations-Builds schauen zusätzlich in die Godot-/Portable-
-Ordner und die SQLite-Datenbank der Tkinter-Zwischenversion im Home-Verzeichnis.
-Danach wird ein Marker gesetzt. Backup: TinyNotes schließen und `data/`
-kopieren.
+Beim ersten Start importieren fertige Builds alte TinyNotes-Daten aus ihrem
+eigenen Datenordner (`notes/*.txt`, `groups.json`, `notes.json`). Quell-Builds
+schauen zusätzlich in die Godot-/Portable-Ordner und die SQLite-Datenbank der
+Tkinter-Zwischenversion im Home-Verzeichnis. Danach wird ein Marker gesetzt.
+Backup: TinyNotes schließen und `data/` kopieren.
 
 ### Verschlüsselung
 
-Portable Builds verlangen immer einen Tresor. Quell- und Installations-Builds
-nutzen weiter `data/tinynotes.db`, außer du aktivierst den Tresor mit
-`TINYNOTES_VAULT=1`.
+Fertige Builds (Windows-Installer und portable Windows-/Linux-Builds)
+verlangen immer einen Tresor. Quell-Builds nutzen weiter
+`data/tinynotes.db`, außer du aktivierst den Tresor mit `TINYNOTES_VAULT=1`.
 
 Der Tresor verwendet:
 
@@ -232,7 +247,7 @@ tinynotes/
 ./check.sh     # oder: make check
 ```
 
-1. **63 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
+1. **66 Unit-Tests**: Datenbank (inkl. Canvas-Positionen), Markdown,
    Einstellungen, Migration, v1→v3-Upgrade, Controller, Tresor-Verschlüsselung,
    QML-Vertrag.
 2. **qmllint** über die komplette QML-Oberfläche.
@@ -261,8 +276,8 @@ Zusatzwerkzeuge:
 
 ## Grenzen und Roadmap
 
-- Desktop (Wayland/X11, mit portablem Windows-11-Build). Eine Android-App ist
-  noch nicht gebaut; der SQLite-Kern ist dafür vorbereitet.
+- Desktop (Wayland/X11, Windows-11-Installer und portabler Build). Eine
+  Android-App ist noch nicht gebaut; der SQLite-Kern ist dafür vorbereitet.
 - Kein Cloud-Sync, keine Konten, keine Telemetrie.
 - Noch keine Bilder/Anhänge und keine Tag-Verwaltung.
 - Noch keinen Dialog zum Ändern des Passworts und keine automatische Sperre;

@@ -1,8 +1,8 @@
 """Where TinyNotes keeps its data.
 
 1. ``TINYNOTES_DATA`` environment variable.
-2. Portable ``data/`` next to the source checkout or executable.
-3. ``$XDG_DATA_HOME/tinynotes``.
+2. Portable ``data/`` next to the source checkout or portable executable.
+3. ``$XDG_DATA_HOME/tinynotes`` or ``%LOCALAPPDATA%\\TinyNotes``.
 """
 
 from __future__ import annotations
@@ -21,20 +21,25 @@ def app_root() -> Path:
 
 
 def is_portable() -> bool:
-    """True for the packaged USB builds (PyInstaller) or an explicit override."""
-    if os.environ.get("TINYNOTES_PORTABLE", "").strip().lower() in {"1", "true", "yes"}:
+    """True for the packaged USB builds or an explicit override."""
+    override = os.environ.get("TINYNOTES_PORTABLE", "").strip().lower()
+    if override in {"1", "true", "yes"}:
         return True
-    return bool(getattr(sys, "frozen", False))
+    if override in {"0", "false", "no"}:
+        return False
+    if getattr(sys, "frozen", False):
+        return not (app_root() / "installed.flag").exists()
+    return False
 
 
 def vault_required() -> bool:
-    """Portable builds always encrypt; source/installed builds can opt in."""
+    """Packaged builds always encrypt; source builds can opt in."""
     override = os.environ.get("TINYNOTES_VAULT", "").strip().lower()
     if override in {"1", "true", "yes"}:
         return True
     if override in {"0", "false", "no"}:
         return False
-    return is_portable()
+    return bool(getattr(sys, "frozen", False))
 
 
 def _writable(directory: Path) -> bool:
@@ -48,6 +53,16 @@ def _writable(directory: Path) -> bool:
         return False
 
 
+def _installed_data_dir() -> Path:
+    if sys.platform == "win32":
+        base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share"))
+    path = base / APP_NAME
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 def data_dir() -> Path:
     override = os.environ.get("TINYNOTES_DATA", "").strip()
     if override:
@@ -56,15 +71,19 @@ def data_dir() -> Path:
         return path
 
     root = app_root()
-    if getattr(sys, "frozen", False) or (root / "pyproject.toml").exists():
+    if getattr(sys, "frozen", False):
+        if is_portable():
+            portable = root / "data"
+            if _writable(portable):
+                return portable
+        return _installed_data_dir()
+
+    if (root / "pyproject.toml").exists():
         portable = root / "data"
         if _writable(portable):
             return portable
 
-    base = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share"))
-    path = base / APP_NAME
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    return _installed_data_dir()
 
 
 def resources_dir() -> Path:
